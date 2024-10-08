@@ -11,11 +11,12 @@ public class Team {
     //MODIFIES: this
     //EFFECTS: changes name of team to newName;
     public String changeTeamName(String newName) {
-        return ""; //stub
+        this.name = newName;
+        return name; 
     }
 
     public String getTeam(){
-        return ""; //stub
+        return name; 
     }
 
 }
