@@ -20,20 +20,22 @@ public class Player {
     //MODIFIES: this
     //EFFECTS: updates player's name with newName
     public String changeName(String newName){
-        return ""; // stub
+        this.name = newName;
+        return name; 
     }
 
     //MODIFIES: this
     //EFFECTS: updates player's team with newTeam
     public String changeTeam(String newTeam){
-        return ""; // stub
+        this.team = newTeam;
+        return name;
     }
 
     public String getName(){
-        return ""; // stub
+        return name;
     }
 
     public String getTeam(){
-        return ""; // stub
+        return team; 
     }
 }
