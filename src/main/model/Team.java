@@ -28,12 +28,12 @@ public class Team {
     //MODIFIES: this
     //EFFECTS: removes player from team
     public void dropPlayer(Player p){
-        //stub
+        players.remove(p);
     }
 
     //EFFECTS: returns true if player is on team
     public boolean isPlayerOnTeam(Player p) {
-        return false; //stub
+        return (players.contains(p));
     }
 
     //EFFECTS: returns team name
