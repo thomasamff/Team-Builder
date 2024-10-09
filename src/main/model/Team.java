@@ -4,11 +4,10 @@ import java.util.ArrayList;
 
 public class Team {
     private String name;                    // Name of the team
-    private ArrayList<Player> players;      // List of Player Objects on a team
-
+    private ArrayList<Player> players;
     public Team(String name) {
         this.name = name;
-        ArrayList<Player> players = new ArrayList<Player>();
+        this.players = new ArrayList<Player>();
     }
 
 
@@ -22,7 +21,7 @@ public class Team {
     //MODIFIES: this
     //EFFECTS: adds player to team 
     public void addPlayer(Player p){
-        //stub
+        players.add(p);
     }
 
     //EFFECTS: returns team name
@@ -33,12 +32,13 @@ public class Team {
     //REQUIRES: number called needs to be in size of players index
     //EFFECTS: returns player's name 
     public String getRosterNum(int n){
-        return ""; //stub
+        Player p = players.get(n);
+        return p.getName(); //stub
     }
 
     //EFFECTS: returns size of team
     public int getTeamSize(){
-        return 0; // stub
+        return players.size(); // stub
     }
 
 }
