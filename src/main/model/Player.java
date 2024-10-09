@@ -44,7 +44,7 @@ public class Player {
         return name;
     }
 
-    public String getTeamName(Team team){
+    public String getTeamName(){
         return ""; //stub
     }
 
