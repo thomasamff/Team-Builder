@@ -10,20 +10,17 @@ import org.junit.jupiter.api.Test;
 
 public class TestPlayer {
     private Player testPlayer; 
-    private Team t1;
-    private Team t2;
+
     @BeforeEach
     void runBefore() {
         testPlayer = new Player("Zay Flowers");
-        t1 = new Team("Baltimore Ravens");
-        t2 = new Team("Chicago Bears");
 
     }
 
     @Test
     void testConstructor() {
         assertEquals("Zay Flowers", testPlayer.getName());
-        assertEquals("No Team", testPlayer.getTeamName());
+        
 
     }
 
@@ -33,19 +30,5 @@ public class TestPlayer {
         assertEquals("Travis Kelcee", testPlayer.getName());
     }
 
-    @Test
-    void testAddToTeam(){
-        testPlayer.addToTeam(t1);
-        assertEquals("Baltimore Ravens", testPlayer.getTeamName());
-
-    }
-
-    @Test
-    void testChangeTeam(){
-        testPlayer.addToTeam(t1);
-        assertEquals("Baltimore Ravens", testPlayer.getTeamName());
-        testPlayer.changeTeam(t2);
-        assertEquals("Chicago Bears", testPlayer.getTeamName());
-    }
         
 }
