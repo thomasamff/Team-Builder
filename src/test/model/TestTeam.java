@@ -13,6 +13,7 @@ public class TestTeam {
     private Team testTeam;
     private Player p1;
     private Player p2;
+    private Player p3;
 
 
     @BeforeEach
@@ -20,6 +21,7 @@ public class TestTeam {
         testTeam = new Team("Ravens");
         p1 = new Player("Zay Flowers");
         p2 = new Player("Josh Allen");
+        p3 = new Player("Tee Higgins");
     }
 
     @Test
@@ -39,8 +41,15 @@ public class TestTeam {
     @Test
     void testAddMorePlayers(){
         testTeam.addPlayer(p1);
-        assertEquals(1, testTeam.getTeamSize());
-        assertEquals("Zay Flowers", testTeam.getRosterNum(0));
+        testTeam.addPlayer(p2);
+        assertEquals(2, testTeam.getTeamSize());
+        testTeam.addPlayer(p3);
+        assertEquals(3, testTeam.getTeamSize());
+
+        assertEquals("Josh Allen", testTeam.getRosterNum(1));
+        assertEquals("Tee Higgins", testTeam.getRosterNum(2));
+        
+
     }
 
     @Test
