@@ -2,8 +2,7 @@ package model;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-
-import java.util.ArrayList;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -50,6 +49,33 @@ public class TestTeam {
         assertEquals("Tee Higgins", testTeam.getRosterNum(2));
         
 
+    }
+
+    @Test
+    void testDropPlayer(){
+        testTeam.addPlayer(p1);
+        assertEquals(1, testTeam.getTeamSize());
+
+        testTeam.dropPlayer(p1);
+        assertEquals(0, testTeam.getTeamSize());
+    }
+
+    @Test
+    void testDropPlayerWithTeammates(){
+        testTeam.addPlayer(p1);
+        testTeam.addPlayer(p2);
+        assertEquals(2, testTeam.getTeamSize());
+
+        testTeam.dropPlayer(p1);
+        assertEquals(1, testTeam.getTeamSize());
+        assertEquals("Josh Allen", testTeam.getRosterNum(0));
+    }
+
+    @Test
+    void testIsPlayerOnTeam(){
+        testTeam.addPlayer(p1);
+        assertTrue(testTeam.isPlayerOnTeam(p1));
+        assertFalse(testTeam.isPlayerOnTeam(p2));
     }
 
     @Test

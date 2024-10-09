@@ -24,6 +24,18 @@ public class Team {
         players.add(p);
     }
 
+    //REQUIRES: player is on the team
+    //MODIFIES: this
+    //EFFECTS: removes player from team
+    public void dropPlayer(Player p){
+        //stub
+    }
+
+    //EFFECTS: returns true if player is on team
+    public boolean isPlayerOnTeam(Player p) {
+        return false; //stub
+    }
+
     //EFFECTS: returns team name
     public String getTeam(){
         return name; 
