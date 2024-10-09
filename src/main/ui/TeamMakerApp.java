@@ -42,7 +42,8 @@ public class TeamMakerApp {
     public void showMenu(){
         System.out.println("Choose from: \n");
         System.out.println("Create a Team: --> t\n");
-        System.out.println("Create a Player: -- p");
+        System.out.println("Create a Player: -- p\n");
+        System.out.println("See listed teams: l\n");
     }
 
     //MODIFIES: this
@@ -59,7 +60,27 @@ public class TeamMakerApp {
         }
 
     }
-    
+
+    //EFFECTS: creates new team named by user input
+    public void createTeam(){
+        String name = input.next();
+        System.out.println("Enter a name for Team: ");
+
+        Team team = new Team(name);
+        System.out.println("New team" + team.getTeam() + " created.");
+
+    }
+
+    //EFFECTS: list teams created so far
+    public void showTeams(){
+        //stub
+    }
+
+    //EFFECTS: creates new Player
+    public void createPlayer(){
+        //stub
+    }
+
 
 
 
