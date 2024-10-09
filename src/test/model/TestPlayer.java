@@ -12,13 +12,12 @@ public class TestPlayer {
     private Player testPlayer; 
     @BeforeEach
     void runBefore() {
-        testPlayer = new Player("Zay Flowers", "Ravens");
+        testPlayer = new Player("Zay Flowers");
     }
 
     @Test
     void testConstructor() {
         assertEquals("Zay Flowers", testPlayer.getName());
-        assertEquals("Ravens", testPlayer.getTeam());
     }
 
     @Test
@@ -27,9 +26,4 @@ public class TestPlayer {
         assertEquals("Travis Kelcee", testPlayer.getName());
     }
 
-    @Test
-    void testChangeTeam(){
-        testPlayer.changeTeam("Kansas City");
-        assertEquals("Kansas City", testPlayer.getTeam());
-    }
 }
