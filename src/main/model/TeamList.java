@@ -27,7 +27,9 @@ public class TeamList {
         return 0; //stub
     }
 
-    public String getTeamSpot(){
+    //REQUIRES: n > 0 && n < number of Teams in list
+    //EFFECTS: returns Team name in spot n
+    public String getTeamSpot(int n){
         return ""; //stub
     }
 }
