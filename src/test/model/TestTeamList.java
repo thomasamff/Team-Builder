@@ -1,9 +1,9 @@
 package model;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
 import static org.junit.Assert.assertEquals;
-
+ 
 public class TestTeamList {
     private TeamList testTeamList;
     private Team t1;
@@ -34,3 +34,5 @@ public class TestTeamList {
     }
 
 }
+
+    
