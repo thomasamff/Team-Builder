@@ -2,6 +2,8 @@ package model;
 
 import java.util.ArrayList;
 
+
+
 public class TeamList {
     private ArrayList<Team> teams;
     private static Team undrafted;
@@ -17,17 +19,20 @@ public class TeamList {
 
     //MODIFIES: this
     //EFFECTS: adds team to masterlist of teams
-    public void addToList(Team teamName) {
-        //stub
+    public void addToList(Team newTeam) {
+        teams.add(newTeam);
     }
 
     public int getSize(){
-        return 0; //stub
+        return teams.size();
     }
 
     //REQUIRES: n > 0 && n < number of Teams in list
     //EFFECTS: returns Team name in spot n
     public String getTeamSpot(int n){
-        return ""; //stub
+        n -= 1;
+        Team t = teams.get(n);
+        String name = t.getTeam();
+        return name; 
     }
 }
