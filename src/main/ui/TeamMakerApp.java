@@ -3,33 +3,33 @@ package ui;
 import java.util.Scanner;
 
 import model.Team;
+import model.Player;
 
 // Team Maker Application
 public class TeamMakerApp {
     private Scanner input;
 
-     // EFFECTS: runs the teamMaker
+    // EFFECTS: runs the teamMaker
     public TeamMakerApp() {
         runTeamMaker();
     }
-    
+
     // MODIFIES: this
     // EFFECTS: processes user's inputs for menu
-    public void runTeamMaker(){
+    public void runTeamMaker() {
         boolean keepRunning = true;
         String choice = null;
         input = new Scanner(System.in);
         input.useDelimiter("\r?\n|\r");
 
-        while(keepRunning){
+        while (keepRunning) {
             showMenu();
             choice = input.next();
             choice = choice.toLowerCase();
-
-            if (choice.equals("q")){
+            System.out.println("\n");
+            if (choice.equals("q")) {
                 keepRunning = false;
-            }
-            else {
+            } else {
                 processInput(choice);
             }
 
@@ -37,8 +37,8 @@ public class TeamMakerApp {
 
     }
 
-    //EFFECTS: shows menu options to user
-    public void showMenu(){
+    // EFFECTS: shows menu options to user
+    public void showMenu() {
         System.out.println("Choose from:\n");
         System.out.println("t --> Create a Team");
         System.out.println("p --> Create a Player");
@@ -47,47 +47,53 @@ public class TeamMakerApp {
 
     }
 
-
-    //MODIFIES: this
-    //EFFECTS: changes 
-    public void processInput(String choice){
+    // MODIFIES: this
+    // EFFECTS: changes
+    public void processInput(String choice) {
         if (choice.equals("t")) {
             createTeam();
-        }
-        else if (choice.equals("p")) {
+        } else if (choice.equals("p")) {
             createPlayer();
-        }
-        else {
+        } else {
             System.out.println("Selection is invalid, try again.");
         }
 
     }
 
-    //EFFECTS: creates new team named by user input
-    public void createTeam(){
+    // EFFECTS: creates new team named by user input
+    public void createTeam() {
         System.out.println("Enter a name for Team: ");
         String name = input.next();
         Team team = new Team(name);
-        
-        System.out.println("New team" + team.getTeam() + " created.\n");
+        System.out.println("\n");
+        System.out.println("New team " + team.getTeam() + " created.\n");
 
     }
 
-    //EFFECTS: list teams created so far
-    public void showTeams(){
+    // EFFECTS: creates new Player
+    public void createPlayer() {
+        System.out.println("Enter a name for Player: ");
+        String name = input.next();
+        Player player = new Player(name);
+        System.out.println("\n");
+        System.out.println("New player " + player.getName() + " created.");
+        System.out.println("y/n --> Add new player to a team?\n");
+
+        String answer = input.next();
+        if (answer.equals("y")) {
+            addPlayerToTeam(player);
+        }
+        System.out.println("\n");
+    }
+
+    // EFFECTS: adds player to specified team
+    public void addPlayerToTeam(Player p) {
         //stub
     }
 
-    //EFFECTS: creates new Player
-    public void createPlayer(){
-        //stub
+    // EFFECTS: list teams created so far
+    public void showTeams() {
+        // stub
     }
-
-
-
-
-
-
-
 
 }
