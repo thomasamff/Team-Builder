@@ -5,6 +5,8 @@ import java.util.ArrayList;
 public class Team {
     private String name;                    // Name of the team
     private ArrayList<Player> players;
+
+    //EFFECTS: creates a team with a name and an empty list of players
     public Team(String name) {
         this.name = name;
         this.players = new ArrayList<Player>();
@@ -29,6 +31,7 @@ public class Team {
     //EFFECTS: removes player from team
     public void dropPlayer(Player p){
         players.remove(p);
+
     }
 
     //EFFECTS: returns true if player is on team
