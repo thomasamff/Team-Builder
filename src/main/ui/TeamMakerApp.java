@@ -3,12 +3,15 @@ package ui;
 import java.util.Scanner;
 
 import model.Team;
+import java.util.ArrayList;
 import model.Player;
+import model.TeamList;
+
 
 // Team Maker Application
 public class TeamMakerApp {
     private Scanner input;
-
+    private TeamList masterList;
     // EFFECTS: runs the teamMaker
     public TeamMakerApp() {
         runTeamMaker();
@@ -19,6 +22,7 @@ public class TeamMakerApp {
     public void runTeamMaker() {
         boolean keepRunning = true;
         String choice = null;
+        masterList = new TeamList();
         input = new Scanner(System.in);
         input.useDelimiter("\r?\n|\r");
 
@@ -55,7 +59,7 @@ public class TeamMakerApp {
         } else if (choice.equals("p")) {
             createPlayer();
         } else {
-            System.out.println("Selection is invalid, try again.");
+            System.out.println("Selection is invalid, try again.\n");
         }
 
     }
@@ -65,8 +69,7 @@ public class TeamMakerApp {
         System.out.println("Enter a name for Team: ");
         String name = input.next();
         Team team = new Team(name);
-        System.out.println("\n");
-        System.out.println("New team " + team.getTeam() + " created.\n");
+        System.out.println("\nNew team " + team.getTeam() + " created.\n");
 
     }
 
@@ -75,25 +78,37 @@ public class TeamMakerApp {
         System.out.println("Enter a name for Player: ");
         String name = input.next();
         Player player = new Player(name);
-        System.out.println("\n");
-        System.out.println("New player " + player.getName() + " created.");
+        System.out.println("\nNew player " + player.getName() + " created.");
         System.out.println("y/n --> Add new player to a team?\n");
 
         String answer = input.next();
         if (answer.equals("y")) {
             addPlayerToTeam(player);
         }
-        System.out.println("\n");
+        else {
+            System.out.println("\nPlayer is undrafted");
+        }
+        
+
     }
 
     // EFFECTS: adds player to specified team
     public void addPlayerToTeam(Player p) {
-        //stub
+        String name = p.getName();
+        System.out.println("\nEnter team to draft " + name + " to");
+        String answer = input.next();
+        
+        
     }
 
     // EFFECTS: list teams created so far
     public void showTeams() {
-        // stub
+        System.out.println("Teams in the league: \n");
+        ArrayList<Team> activeTeams = masterList.getTeamsList();
+        for(Team team : activeTeams){
+            System.out.println(team);
+        }
+
     }
 
 }
