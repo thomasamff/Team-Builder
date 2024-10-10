@@ -6,8 +6,14 @@ import java.util.ArrayList;
 
 public class TeamList {
     private ArrayList<Team> teams;
+    private static Team undrafted;
+
+    //EFFECTS: constructs a teamlist starting with 1 team, undrafted
     public TeamList() {
         this.teams = new ArrayList<Team>();
+        undrafted = new Team("Undrafted");
+        teams.add(undrafted);
+        
     }
 
 
