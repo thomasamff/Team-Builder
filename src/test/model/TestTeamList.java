@@ -33,6 +33,17 @@ public class TestTeamList {
         assertEquals("Baltimore Ravens", testTeamList.getTeamSpot(2));
     }
 
+    @Test
+    void testAddMultipleToList() {
+        testTeamList.addToList(t1);
+        testTeamList.addToList(t2);
+        testTeamList.addToList(t3);
+        assertEquals(4, testTeamList.getSize());
+        assertEquals("Baltimore Ravens", testTeamList.getTeamSpot(2));
+        assertEquals("Dallas Cowboys", testTeamList.getTeamSpot(3));
+        assertEquals("New York Jets", testTeamList.getTeamSpot(4));
+    }
+
 }
 
     
