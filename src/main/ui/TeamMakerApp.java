@@ -4,14 +4,11 @@ import java.util.Scanner;
 
 import model.Team;
 
-
-
-
 // Team Maker Application
 public class TeamMakerApp {
     private Scanner input;
 
-     // runs the teamMaker
+     // EFFECTS: runs the teamMaker
     public TeamMakerApp() {
         runTeamMaker();
     }
@@ -21,11 +18,13 @@ public class TeamMakerApp {
     public void runTeamMaker(){
         boolean keepRunning = true;
         String choice = null;
+        input = new Scanner(System.in);
+        input.useDelimiter("\r?\n|\r");
 
         while(keepRunning){
             showMenu();
             choice = input.next();
-            choice = input.toLowerCase();
+            choice = choice.toLowerCase();
 
             if (choice.equals("q")){
                 keepRunning = false;
@@ -40,11 +39,14 @@ public class TeamMakerApp {
 
     //EFFECTS: shows menu options to user
     public void showMenu(){
-        System.out.println("Choose from: \n");
-        System.out.println("Create a Team: --> t\n");
-        System.out.println("Create a Player: -- p\n");
-        System.out.println("See listed teams: l\n");
+        System.out.println("Choose from:\n");
+        System.out.println("t --> Create a Team");
+        System.out.println("p --> Create a Player");
+        System.out.println("l --> See listed teams");
+        System.out.println("q --> Quit\n");
+
     }
+
 
     //MODIFIES: this
     //EFFECTS: changes 
@@ -63,11 +65,11 @@ public class TeamMakerApp {
 
     //EFFECTS: creates new team named by user input
     public void createTeam(){
-        String name = input.next();
         System.out.println("Enter a name for Team: ");
-
+        String name = input.next();
         Team team = new Team(name);
-        System.out.println("New team" + team.getTeam() + " created.");
+        
+        System.out.println("New team" + team.getTeam() + " created.\n");
 
     }
 
