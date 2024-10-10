@@ -35,4 +35,9 @@ public class TeamList {
         String name = t.getTeam();
         return name; 
     }
+
+    //EFFECTS: returns ArrayList of teams in league
+    public ArrayList<Team> getTeamsList() {
+        //stub
+    }
 }
