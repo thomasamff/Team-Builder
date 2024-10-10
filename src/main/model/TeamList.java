@@ -38,6 +38,6 @@ public class TeamList {
 
     //EFFECTS: returns ArrayList of teams in league
     public ArrayList<Team> getTeamsList() {
-        //stub
+        return teams;
     }
 }
