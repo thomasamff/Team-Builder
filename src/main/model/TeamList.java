@@ -28,6 +28,11 @@ public class TeamList {
 
     //EFFECTS: takes string s and returns true if team name is in TeamList
     public boolean isTeamInList(String s) {
+        for (Team t : teams) {
+            if (s.equals(t.getTeam())) {
+                return true;
+            }
+        }
         return false;
     }
 
