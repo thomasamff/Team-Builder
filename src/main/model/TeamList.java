@@ -26,6 +26,11 @@ public class TeamList {
         return team;
     }
 
+    //EFFECTS: takes string s and returns true if team name is in TeamList
+    public boolean isTeamInList(String s) {
+        return false;
+    }
+
     public int getSize() {
         return teams.size();
     }
