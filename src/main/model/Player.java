@@ -1,16 +1,12 @@
 package model;
 
-import model.Team;
-
-// Creates a player with a Name and an assigned Team
 public class Player {
 
     private String name;        // Name of the Player
-    private Team team;          // Name of Team Player is on
 
 
 
-    //EFFECTS: Creates a player and assigns name and team from parameters
+    //EFFECTS: Creates a player with a name
     public Player(String name) {
         this.name = name;
     }

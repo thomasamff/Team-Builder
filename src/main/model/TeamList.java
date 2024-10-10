@@ -1,7 +1,5 @@
 package model;
 
-import model.Team;
-
 import java.util.ArrayList;
 
 public class TeamList {
