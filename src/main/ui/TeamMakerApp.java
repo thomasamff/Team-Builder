@@ -43,9 +43,9 @@ public class TeamMakerApp {
 
     // EFFECTS: shows menu options to user
     public void showMenu() {
-        System.out.println("Choose from:\n");
-        System.out.println("t --> Create a Team");
-        System.out.println("p --> Create a Player");
+        System.out.println("\nChoose from: ");
+        System.out.println("t --> Team options");
+        System.out.println("p --> Player options");
         System.out.println("l --> See listed teams");
         System.out.println("q --> Quit\n");
 
@@ -58,7 +58,10 @@ public class TeamMakerApp {
             createTeam();
         } else if (choice.equals("p")) {
             createPlayer();
-        } else {
+        } else if (choice.equals("l")){
+            showTeams();
+        }
+        else {
             System.out.println("Selection is invalid, try again.\n");
         }
 
@@ -66,16 +69,17 @@ public class TeamMakerApp {
 
     // EFFECTS: creates new team named by user input
     public void createTeam() {
-        System.out.println("Enter a name for Team: ");
+        System.out.println("\nEnter a name for Team: ");
         String name = input.next();
         Team team = new Team(name);
         System.out.println("\nNew team " + team.getTeam() + " created.\n");
+        masterList.addToList(team);
 
     }
 
     // EFFECTS: creates new Player
     public void createPlayer() {
-        System.out.println("Enter a name for Player: ");
+        System.out.println("\nEnter a name for Player: ");
         String name = input.next();
         Player player = new Player(name);
         System.out.println("\nNew player " + player.getName() + " created.");
@@ -86,7 +90,7 @@ public class TeamMakerApp {
             addPlayerToTeam(player);
         }
         else {
-            System.out.println("\nPlayer is undrafted");
+            System.out.println("\n" + name + " is undrafted");
         }
         
 
@@ -96,8 +100,10 @@ public class TeamMakerApp {
     public void addPlayerToTeam(Player p) {
         String name = p.getName();
         System.out.println("\nEnter team to draft " + name + " to");
+        showTeams();
+        System.out.println("\n");
         String answer = input.next();
-        
+        System.out.println("\n" + name + " was drafted to " + answer);
         
     }
 
@@ -106,7 +112,7 @@ public class TeamMakerApp {
         System.out.println("Teams in the league: \n");
         ArrayList<Team> activeTeams = masterList.getTeamsList();
         for(Team team : activeTeams){
-            System.out.println(team);
+            System.out.println(team.getTeam());
         }
 
     }
