@@ -19,7 +19,15 @@ public class TeamList {
 
     //MODIFIES: this
     //EFFECTS: adds team to masterlist of teams
-    public void addToList(ArrayList<Team> teamName) {
+    public void addToList(Team teamName) {
         //stub
+    }
+
+    public int getSize(){
+        return 0; //stub
+    }
+
+    public String getTeamSpot(){
+        return ""; //stub
     }
 }
