@@ -39,10 +39,7 @@ public class Team {
         return (players.contains(p));
     }
 
-    //EFFECTS: changes name from string to type Team 
-    public Team convertToTeam(String s) {
-        return team;
-    }
+    
 
     //EFFECTS: returns team name
     public String getTeam(){
