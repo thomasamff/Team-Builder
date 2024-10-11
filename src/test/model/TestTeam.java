@@ -24,7 +24,7 @@ public class TestTeam {
 
     @Test
     void testConstructor() {
-        assertEquals("Ravens", testTeam.getTeam());
+        assertEquals("Ravens", testTeam.getTeamName());
         assertEquals(0, testTeam.getTeamSize());
 
     }
@@ -80,7 +80,7 @@ public class TestTeam {
     @Test
     void testChangeName() {
         testTeam.changeTeamName("Chiefs");
-        assertEquals("Chiefs", testTeam.getTeam());
+        assertEquals("Chiefs", testTeam.getTeamName());
 
     }
 

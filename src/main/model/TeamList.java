@@ -24,17 +24,17 @@ public class TeamList {
     //EFFECTS: takes string s and returns true if team name is in TeamList
     public boolean isTeamInList(String s) {
         for (Team t : masterlist) {
-            if (s.equals(t.getTeam())) {
-                return false;
+            if (s.equals(t.getTeamName())) {
+                return true;
             }
         }
-        return true;
+        return false;
     }
 
     //EFFECTS: takes string s and returns true if team name is in TeamList
     public Team changeToTeam(String s) {
         for (Team t : masterlist) {
-            if (s.equals(t.getTeam())) {
+            if (s.equals(t.getTeamName())) {
                 return t;
             }
         }
@@ -49,7 +49,7 @@ public class TeamList {
     // EFFECTS: returns Team name in spot n
     public String getTeamSpot(int n) {
         Team t = masterlist.get(n);
-        String name = t.getTeam();
+        String name = t.getTeamName();
         return name;
     }
 

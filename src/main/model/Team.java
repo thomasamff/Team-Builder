@@ -4,12 +4,12 @@ import java.util.ArrayList;
 
 public class Team {
     private String name;                    // Name of the team
-    private ArrayList<Player> players;
+    private ArrayList<Player> team;
 
     //EFFECTS: creates a team with a name and an empty list of players
     public Team(String name) {
         this.name = name;
-        this.players = new ArrayList<Player>();
+        this.team = new ArrayList<Player>();
     }
 
 
@@ -23,39 +23,44 @@ public class Team {
     //MODIFIES: this
     //EFFECTS: adds player to team 
     public void addPlayer(Player p){
-        players.add(p);
+        team.add(p);
     }
 
     //REQUIRES: player is on the team
     //MODIFIES: this
-    //EFFECTS: removes player from team
+    //EFFECTS: removes player from team and adds to team undrafted
     public void dropPlayer(Player p){
-        players.remove(p);
+        team.remove(p);
+
 
     }
 
+    
+
     //EFFECTS: returns true if player is on team
     public boolean isPlayerOnTeam(Player p) {
-        return (players.contains(p));
+        return (team.contains(p));
     }
 
     
 
     //EFFECTS: returns team name
-    public String getTeam(){
+    public String getTeamName(){
         return name; 
     }
 
     //REQUIRES: number called needs to be in size of players index
     //EFFECTS: returns player's name 
     public String getRosterNum(int n){
-        Player p = players.get(n);
+        Player p = team.get(n);
         return p.getName(); //stub
     }
 
     //EFFECTS: returns size of team
     public int getTeamSize(){
-        return players.size(); // stub
+        return team.size(); // stub
     }
+
+
 
 }
