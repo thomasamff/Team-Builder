@@ -31,8 +31,6 @@ public class Team {
     //EFFECTS: removes player from team and adds to team undrafted
     public void dropPlayer(Player p){
         team.remove(p);
-
-
     }
 
     
@@ -47,6 +45,11 @@ public class Team {
     //EFFECTS: returns team name
     public String getTeamName(){
         return name; 
+    }
+
+    //EFFECTS: gets Team object
+    public ArrayList<Player> getTeam() {
+        return this.team;
     }
 
     //REQUIRES: number called needs to be in size of players index

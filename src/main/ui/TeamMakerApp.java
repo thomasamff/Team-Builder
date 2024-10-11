@@ -28,7 +28,7 @@ public class TeamMakerApp {
 
         while (keepRunning) {
             showMenu();
-            choice = input.next();
+            choice = input.nextLine();
             System.out.println("\n");
             if (choice.equals("q")) {
                 keepRunning = false;
@@ -54,10 +54,11 @@ public class TeamMakerApp {
     // EFFECTS: takes user input to desired function
     public void menuChoice(String choice) {
         if (choice.equals("t")) {
-            createTeam();
+            showTeamMenu();
         } else if (choice.equals("p")) {
             createPlayer();
         } else if (choice.equals("l")) {
+            System.out.println("Teams in the league: \n");
             showTeams();
         } else {
             System.out.println("Selection is invalid, try again.\n");
@@ -71,7 +72,7 @@ public class TeamMakerApp {
         System.out.println("c --> Create Team");
         System.out.println("e --> Edit Team");
         System.out.println("b --> Back\n");
-        String choice = input.next();
+        String choice = input.nextLine();
         teamMenuChoice(choice);
     }
 
@@ -94,31 +95,51 @@ public class TeamMakerApp {
     // EFFECTS: creates new team named by user input
     public void createTeam() {
         System.out.println("\nEnter a name for Team: ");
-        String name = input.next();
+        String name = input.nextLine();
         Team team = new Team(name);
-        System.out.println("\nNew team " + team.getTeam() + " created.\n");
+        System.out.println("\nNew team " + team.getTeamName() + " created.\n");
         masterList.addToList(team);
 
     }
 
+
     public void editTeam() {
-        showEditMenu();
+        System.out.println("\n Enter Team to edit: ");
+        showTeams();
+        String choice = input.nextLine();
+        Team team = masterList.teamStringToTeam(choice);
+        showTeamEditChoices(team);
+
 
     }
 
-    public void showEditMenu() {
+    //REQUIRES: team choice must exist in masterList
+    //EFFECTS: displays edit choices menu to user
+    public void showTeamEditChoices(Team team) {
+        System.out.println("\nChoose from: ");
+        System.out.println("p --> Show players on " + team.getTeamName());
+        String choice = input.nextLine();
+        teamEditChoice(choice);
         
     }
+
+    //EFFECTS: goes to next branch of editTeam choices
+    public void teamEditChoice (String c) {
+        if (c.equals("p")) {
+
+        }
+    }
+
 
     // EFFECTS: creates new Player
     public void createPlayer() {
         System.out.println("\nEnter a name for Player: ");
-        String name = input.next();
+        String name = input.nextLine();
         Player player = new Player(name);
         System.out.println("\nNew player " + player.getName() + " created.");
         System.out.println("y/n --> Add new player to a team?\n");
 
-        String answer = input.next();
+        String answer = input.nextLine();
         if (answer.equals("y")) {
             addPlayerToTeam(player);
         } else {
@@ -134,29 +155,35 @@ public class TeamMakerApp {
         System.out.println("\nEnter team to draft " + name + " to");
         showTeams();
         System.out.println("\n");
-        String answer = input.next();
+        String answer = input.nextLine();
 
-        while (masterList.isTeamInList(answer)) {
+        while (!masterList.isTeamInList(answer)) {
             System.out.println("\nThat team doesn't exist. Try another team.");
-            answer = input.next();
+            answer = input.nextLine();
         }
-        Team team = masterList.changeToTeam(answer);
+        Team team = masterList.teamStringToTeam(answer);
         team.addPlayer(p);
 
         System.out.println("\n" + name + " was drafted to " + answer);
 
     }
 
-    // EFFECTS: list teams created so far
+    // EFFECTS: lists teams created so far
     public void showTeams() {
         int i = 0;
-        System.out.println("Teams in the league: \n");
         ArrayList<Team> activeTeams = masterList.getTeamsList();
         for (Team team : activeTeams) {
-            System.out.println(Integer.toString(i) + ") " + team.getTeam());
+            System.out.println(Integer.toString(i) + ") " + team.getTeamName());
             i++;
         }
 
     }
+
+    // EFFECTS: lists players on given team
+    public void showPlayersOnTeam(Team t) {
+        //stub
+    }
+
+    
 
 }
