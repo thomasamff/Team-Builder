@@ -2,17 +2,19 @@ package model;
 
 import java.util.ArrayList;
 
+// Represents the Masterlist that holds all objects of Team created
 public class TeamList {
-    private ArrayList<Team> masterlist;
-    private static Team undrafted;
+    private ArrayList<Team> masterlist;     // Masterlist that holds all Team objects
+    private static Team undrafted;          // Undrafted Team that is automatically created when constructing TeamList
 
-    // EFFECTS: constructs a teamlist starting with 1 team, undrafted
+    // EFFECTS: constructor, creates a teamlist with "Undrafted" Team 
     public TeamList() {
         this.masterlist = new ArrayList<Team>();
         undrafted = new Team("Undrafted");
         masterlist.add(undrafted);
 
     }
+
 
     // MODIFIES: this
     // EFFECTS: adds team to masterlist of teams
@@ -31,28 +33,6 @@ public class TeamList {
         return false;
     }
 
-    // REQUIRES: i >=0 , i < masterlist.size();
-    // EFFECTS: returns team object at index i of masterlist
-    public Team getTeam(int i) {
-        return masterlist.get(i);
-    }
-
-    public int getSize() {
-        return masterlist.size();
-    }
-
-    // REQUIRES: n >= 0 && n < number of Teams in list
-    // EFFECTS: returns Team name in spot n
-    public String getTeamNameString(int n) {
-        Team t = masterlist.get(n);
-        String name = t.getTeamName();
-        return name;
-    }
-
-    // EFFECTS: returns ArrayList of teams in league
-    public ArrayList<Team> getTeamsList() {
-        return masterlist;
-    }
 
     //REQUIRES: string s must match a team in masterlist
     //EFFECTS: looks through masterlist for team with matching name and returns Team, 
@@ -65,11 +45,37 @@ public class TeamList {
         }
         return null;
     }
+// ---- GETTERS / SETTERS ----
+
+    // REQUIRES: i >=0 , i < masterlist.size();
+    // EFFECTS: returns team object at index i of masterlist
+    public Team getTeam(int i) {
+        return masterlist.get(i);
+    }
+
+
+    public int getSize() {
+        return masterlist.size();
+    }
+
+
+    // REQUIRES: n >= 0 && n < number of Teams in list
+    // EFFECTS: returns Team name in spot n
+    public String getTeamNameString(int n) {
+        Team t = masterlist.get(n);
+        String name = t.getTeamName();
+        return name;
+    }
+
+
+    // EFFECTS: returns ArrayList of teams in league
+    public ArrayList<Team> getTeamsList() {
+        return masterlist;
+    }
+
 
     // EFFECTS: returns Undraftedteam
     public Team getUndrafted(){
         return masterlist.get(0);
     }
-
-
 }

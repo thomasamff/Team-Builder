@@ -2,12 +2,12 @@ package model;
 
 import java.util.ArrayList;
 
+// Represents a Team that holds an ArrayList of Players. Team can be added to Teamlist
 public class Team {
-    private String name;                    // Name of the team
-    private ArrayList<Player> team;
-    private ArrayList<Team> ms;
+    private String name;                    // Name of the Team
+    private ArrayList<Player> team;         // ArrayList of Player on Team
 
-    //EFFECTS: creates a team with a name and an empty list of players
+    //EFFECTS: constructor, creates a team with a name and an empty list of players
     public Team(String name) {
         this.name = name;
         this.team = new ArrayList<Player>();
@@ -41,14 +41,13 @@ public class Team {
         team.remove(p);
     }
 
-    
 
     //EFFECTS: returns true if player is on team
     public boolean isPlayerOnTeam(Player p) {
         return (team.contains(p));
     }
 
-    
+// ---- GETTERS / SETTERS ----
 
     //EFFECTS: returns team name
     public String getTeamName(){

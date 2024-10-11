@@ -25,7 +25,7 @@ public class TeamMakerApp {
         masterList = new TeamList();
         input = new Scanner(System.in);
         input.useDelimiter("\r?\n|\r");
-
+        System.out.println("\nINPUTS MUST BE CASE-SENSITIVE AND INCLUDE ANY CHARACTERS/SPACES PREVIOUSLY USED");
         while (keepRunning) {
             showMenu();
             choice = input.nextLine();

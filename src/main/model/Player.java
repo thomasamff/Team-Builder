@@ -5,7 +5,7 @@ package model;
 public class Player {
     private String name;        // Name of the Player
 
-    //EFFECTS: Creates a player with a name
+    //EFFECTS: constructor, creates a player with a name
     public Player(String name) {
         this.name = name;
     }
@@ -18,6 +18,7 @@ public class Player {
         return name;
     } 
     
+// ---- GETTERS / SETTERS ----
     
     public String getName(){
         return name;
