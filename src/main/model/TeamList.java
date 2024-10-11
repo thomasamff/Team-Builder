@@ -31,7 +31,10 @@ public class TeamList {
         return false;
     }
 
-    
+    // REQUIRES: i >=0 , i < masterList.size();
+    public Team getTeam(int i) {
+        return null;
+    }
 
     public int getSize() {
         return masterlist.size();
@@ -39,7 +42,7 @@ public class TeamList {
 
     // REQUIRES: n >= 0 && n < number of Teams in list
     // EFFECTS: returns Team name in spot n
-    public String getTeamSpot(int n) {
+    public String getTeamNameString(int n) {
         Team t = masterlist.get(n);
         String name = t.getTeamName();
         return name;
