@@ -89,7 +89,6 @@ public class TeamMakerApp {
             addPlayerToTeam(player);
         }
         else {
-
             System.out.println("\n" + name + " is undrafted");
         }
         
@@ -118,10 +117,12 @@ public class TeamMakerApp {
 
     // EFFECTS: list teams created so far
     public void showTeams() {
+        int i = 0;
         System.out.println("Teams in the league: \n");
         ArrayList<Team> activeTeams = masterList.getTeamsList();
         for(Team team : activeTeams){
-            System.out.println(team.getTeam());
+            System.out.println(Integer.toString(i) + ") " + team.getTeam());
+            i++;
         }
 
     }
