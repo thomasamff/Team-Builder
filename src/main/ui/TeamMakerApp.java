@@ -195,10 +195,14 @@ public class TeamMakerApp {
     // EFFECTS: lists players on given team
     public void showPlayersOnTeam(Team t) {
         ArrayList<Player> players = t.getRosterList();
-        System.out.println("\nPlayers on team " + t.getTeamName() + ": ");
-        for (Player player : players) {
-            System.out.println("- " + player.getName());
-            
+        if (players.isEmpty()) {
+            System.out.println("\nThere are no players on " + t.getTeamName() + ". ");
+        } else {
+            System.out.println("\nPlayers on team " + t.getTeamName() + ": ");
+            for (Player player : players) {
+                System.out.println("- " + player.getName());
+                
+            }
         }
         System.out.println(" ");
     }
