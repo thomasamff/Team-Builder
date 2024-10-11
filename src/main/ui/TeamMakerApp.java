@@ -33,14 +33,14 @@ public class TeamMakerApp {
             if (choice.equals("q")) {
                 keepRunning = false;
             } else {
-                processInput(choice);
+                menuChoice(choice);
             }
 
         }
 
     }
 
-    // EFFECTS: shows menu options to user
+    // EFFECTS: shows main menu options to user
     public void showMenu() {
         System.out.println("\nChoose from: ");
         System.out.println("t --> Team options");
@@ -52,11 +52,11 @@ public class TeamMakerApp {
 
     // MODIFIES: this
     // EFFECTS: changes
-    public void processInput(String choice) {
+    public void menuChoice(String choice) {
         if (choice.equals("t")) {
             createTeam();
         } else if (choice.equals("p")) {
-            createPlayer();
+            playerMenu();
         } else if (choice.equals("l")){
             showTeams();
         }
@@ -66,6 +66,31 @@ public class TeamMakerApp {
 
     }
 
+    // EFFECTS: shows player menu options to use
+    public void playerMenu() {
+        System.out.println("\nChoose from: ");
+        System.out.println("c --> Create Player ");
+        System.out.println("e --> Edit Player \n");
+        String choice = input.next();
+        playerMenuChoice(choice);
+
+    }
+
+    // MODIFIES: this
+    // EFFECTS: changes
+    public void playerMenuChoice(String choice) {
+        if (choice.equals("c")) {
+            createPlayer();
+        } else if (choice.equals("e")) {
+            editPlayer();
+        }
+        else {
+            System.out.println("Selection is invalid, try again.\n");
+            playerMenu();
+        }
+
+    }
+    
     // EFFECTS: creates new team named by user input
     public void createTeam() {
         System.out.println("\nEnter a name for Team: ");
