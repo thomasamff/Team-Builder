@@ -92,6 +92,7 @@ public class TeamMakerApp {
 
     }
 
+    // MODIFIES: this
     // EFFECTS: creates new team named by user input
     public void createTeam() {
         System.out.println("\nEnter a name for Team: ");
@@ -102,7 +103,8 @@ public class TeamMakerApp {
 
     }
 
-
+    // MODIFIES: this
+    // EFFECTS: displays Teams to edit and options for Teams by users
     public void editTeam() {
         System.out.println("\n Enter Team to edit: ");
         showTeams();
@@ -113,24 +115,31 @@ public class TeamMakerApp {
 
     }
 
-    //REQUIRES: team choice must exist in masterList
-    //EFFECTS: displays edit choices menu to user
+    // REQUIRES: team choice must exist in masterList
+    // MODIFIES: this
+    // EFFECTS: displays edit choices menu to user
     public void showTeamEditChoices(Team team) {
         System.out.println("\nChoose from: ");
         System.out.println("p --> Show players on " + team.getTeamName());
         String choice = input.nextLine();
-        teamEditChoice(choice);
+        teamEditChoice(choice, team);
         
     }
 
-    //EFFECTS: goes to next branch of editTeam choices
-    public void teamEditChoice (String c) {
+    // REQUIRES: team choice must exist in masterList
+    // MODIFIES: this
+    // EFFECTS: goes to next branch of editTeam choices
+    public void teamEditChoice (String c, Team t) {
         if (c.equals("p")) {
-
+            showPlayersOnTeam(t);
+        }
+        else {
+            System.out.println("Selection is invalid, try again.\n");
+            showTeamEditChoices(t);
         }
     }
 
-
+    // MODIFIES: this
     // EFFECTS: creates new Player
     public void createPlayer() {
         System.out.println("\nEnter a name for Player: ");
@@ -143,12 +152,14 @@ public class TeamMakerApp {
         if (answer.equals("y")) {
             addPlayerToTeam(player);
         } else {
+            Team ud = masterList.getUndrafted();
+            ud.addToUndrafted(player, masterList);
             System.out.println("\n" + name + " is undrafted");
         }
 
     }
 
-    // MODIFIES: this.team
+    // MODIFIES: this, team
     // EFFECTS: adds player to specified team
     public void addPlayerToTeam(Player p) {
         String name = p.getName();
@@ -168,20 +179,25 @@ public class TeamMakerApp {
 
     }
 
+
     // EFFECTS: lists teams created so far
     public void showTeams() {
-        int i = 0;
         ArrayList<Team> activeTeams = masterList.getTeamsList();
         for (Team team : activeTeams) {
-            System.out.println(Integer.toString(i) + ") " + team.getTeamName());
-            i++;
+            System.out.println(" -" + team.getTeamName());
         }
 
     }
 
+    
     // EFFECTS: lists players on given team
     public void showPlayersOnTeam(Team t) {
-        //stub
+        ArrayList<Player> players = t.getRosterList();
+        
+        for (Player player : players) {
+            System.out.println(" -" + player.getName());
+            
+        }
     }
 
     
