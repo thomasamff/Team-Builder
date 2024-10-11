@@ -50,7 +50,8 @@ public class TestTeamList {
         testTeamList.addToList(t1);
         assertEquals(null,testTeamList.isTeamInList("Dallas Cowboys"));
         assertEquals(t1,testTeamList.isTeamInList("Baltimore Ravens"));
-        
+        testTeamList.addToList(t2);
+        assertEquals(t2,testTeamList.isTeamInList("Dallas Cowboys"));
     }
 
 }
