@@ -20,8 +20,7 @@ It does not even need to be in a sport environment, as long as it has the user i
 
 
 ## User Stories
-- As a user, I want to create a person and add them to a team
-- As a user, I want to move a player from one team to another
 - As a user, I want to create a team and name it
-- As a user, I want to make edits to a person's qualities like the name and position
-- As a user, I want to delete a team, but not the players
+- As a user, I want to create a person, name them, and add them to a team
+- As a user, I want to see the teams that I have created
+- As a user, I want to see the players I have added to a team
