@@ -31,9 +31,10 @@ public class TeamList {
         return false;
     }
 
-    // REQUIRES: i >=0 , i < masterList.size();
+    // REQUIRES: i >=0 , i < masterlist.size();
+    // EFFECTS: returns team object at index i of masterlist
     public Team getTeam(int i) {
-        return null;
+        return masterlist.get(i);
     }
 
     public int getSize() {

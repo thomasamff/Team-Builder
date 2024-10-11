@@ -5,6 +5,7 @@ import java.util.ArrayList;
 public class Team {
     private String name;                    // Name of the team
     private ArrayList<Player> team;
+    private ArrayList<Team> ms;
 
     //EFFECTS: creates a team with a name and an empty list of players
     public Team(String name) {
@@ -28,8 +29,8 @@ public class Team {
 
     //REQUIRES: player must already exist
     //EFFECTS: adds player to undrafted team
-    public void addToUndrafted(Player p) {
-        //stub
+    public void addToUndrafted(Player p, TeamList ms) {
+        
     }
 
     //REQUIRES: player is on the team
