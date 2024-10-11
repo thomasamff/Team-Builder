@@ -1,8 +1,13 @@
 package model;
 
 import org.junit.jupiter.api.Test;
+
+
+
 import org.junit.jupiter.api.BeforeEach;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.assertFalse;
 
  
 public class TestTeamList {
@@ -46,12 +51,21 @@ public class TestTeamList {
     }
 
     @Test
+    void testChangeToTeam() {
+        testTeamList.addToList(t1);
+        assertEquals(null,testTeamList.changeToTeam("Dallas Cowboys"));
+        assertEquals(t1,testTeamList.changeToTeam("Baltimore Ravens"));
+        testTeamList.addToList(t2);
+        assertEquals(t2,testTeamList.changeToTeam("Dallas Cowboys"));
+    }
+
+    @Test
     void testIsTeamInList() {
         testTeamList.addToList(t1);
-        assertEquals(null,testTeamList.isTeamInList("Dallas Cowboys"));
-        assertEquals(t1,testTeamList.isTeamInList("Baltimore Ravens"));
+        assertTrue(testTeamList.isTeamInList("Dallas Cowboys"));
+        assertFalse(testTeamList.isTeamInList("Baltimore Ravens"));
         testTeamList.addToList(t2);
-        assertEquals(t2,testTeamList.isTeamInList("Dallas Cowboys"));
+        assertFalse(testTeamList.isTeamInList("Dallas Cowboys"));
     }
 
 }

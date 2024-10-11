@@ -29,7 +29,6 @@ public class TeamMakerApp {
         while (keepRunning) {
             showMenu();
             choice = input.next();
-            choice = choice.toLowerCase();
             System.out.println("\n");
             if (choice.equals("q")) {
                 keepRunning = false;

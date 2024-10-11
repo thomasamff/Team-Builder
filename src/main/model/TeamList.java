@@ -25,10 +25,10 @@ public class TeamList {
     public boolean isTeamInList(String s) {
         for (Team t : teams) {
             if (s.equals(t.getTeam())) {
-                return true;
+                return false;
             }
         }
-        return false;
+        return true;
     }
 
     //EFFECTS: takes string s and returns true if team name is in TeamList
