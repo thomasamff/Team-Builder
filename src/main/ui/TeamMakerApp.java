@@ -7,11 +7,11 @@ import java.util.ArrayList;
 import model.Player;
 import model.TeamList;
 
-
 // Team Maker Application
 public class TeamMakerApp {
     private Scanner input;
     private TeamList masterList;
+
     // EFFECTS: runs the teamMaker
     public TeamMakerApp() {
         runTeamMaker();
@@ -44,53 +44,53 @@ public class TeamMakerApp {
     public void showMenu() {
         System.out.println("\nChoose from: ");
         System.out.println("t --> Team options");
-        System.out.println("p --> Player options");
+        System.out.println("p --> Create Player");
         System.out.println("l --> See listed teams");
         System.out.println("q --> Quit\n");
 
     }
 
     // MODIFIES: this
-    // EFFECTS: changes
+    // EFFECTS: takes user input to desired function
     public void menuChoice(String choice) {
         if (choice.equals("t")) {
             createTeam();
         } else if (choice.equals("p")) {
-            playerMenu();
-        } else if (choice.equals("l")){
+            createPlayer();
+        } else if (choice.equals("l")) {
             showTeams();
-        }
-        else {
+        } else {
             System.out.println("Selection is invalid, try again.\n");
         }
 
     }
 
-    // EFFECTS: shows player menu options to use
-    public void playerMenu() {
+    // EFFECTS: shows team menu options to user
+    public void showTeamMenu() {
         System.out.println("\nChoose from: ");
-        System.out.println("c --> Create Player ");
-        System.out.println("e --> Edit Player \n");
+        System.out.println("c --> Create Team");
+        System.out.println("e --> Edit Team");
+        System.out.println("b --> Back\n");
         String choice = input.next();
-        playerMenuChoice(choice);
-
+        teamMenuChoice(choice);
     }
 
     // MODIFIES: this
-    // EFFECTS: changes
-    public void playerMenuChoice(String choice) {
+    // EFFECTS: takes user input to desired function
+    public void teamMenuChoice(String choice) {
         if (choice.equals("c")) {
-            createPlayer();
+            createTeam();
         } else if (choice.equals("e")) {
-            editPlayer();
-        }
-        else {
+            editTeam();
+        } else if (choice.equals("b")) {
+            System.out.println("\n");
+        } else {
             System.out.println("Selection is invalid, try again.\n");
-            playerMenu();
+            showTeamMenu();
         }
 
     }
-    
+
     // EFFECTS: creates new team named by user input
     public void createTeam() {
         System.out.println("\nEnter a name for Team: ");
@@ -100,6 +100,8 @@ public class TeamMakerApp {
         masterList.addToList(team);
 
     }
+
+    
 
     // EFFECTS: creates new Player
     public void createPlayer() {
@@ -112,11 +114,9 @@ public class TeamMakerApp {
         String answer = input.next();
         if (answer.equals("y")) {
             addPlayerToTeam(player);
-        }
-        else {
+        } else {
             System.out.println("\n" + name + " is undrafted");
         }
-        
 
     }
 
@@ -129,15 +129,15 @@ public class TeamMakerApp {
         System.out.println("\n");
         String answer = input.next();
 
-        while (masterList.isTeamInList(answer)){
+        while (masterList.isTeamInList(answer)) {
             System.out.println("\nThat team doesn't exist. Try another team.");
             answer = input.next();
         }
         Team team = masterList.changeToTeam(answer);
         team.addPlayer(p);
-            
+
         System.out.println("\n" + name + " was drafted to " + answer);
-        
+
     }
 
     // EFFECTS: list teams created so far
@@ -145,12 +145,11 @@ public class TeamMakerApp {
         int i = 0;
         System.out.println("Teams in the league: \n");
         ArrayList<Team> activeTeams = masterList.getTeamsList();
-        for(Team team : activeTeams){
+        for (Team team : activeTeams) {
             System.out.println(Integer.toString(i) + ") " + team.getTeam());
             i++;
         }
 
     }
-
 
 }
