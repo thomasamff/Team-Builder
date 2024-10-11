@@ -66,5 +66,10 @@ public class TeamList {
         return null;
     }
 
+    // EFFECTS: returns Undraftedteam
+    public Team getUndrafted(){
+        return masterlist.get(0);
+    }
+
 
 }
