@@ -1,7 +1,8 @@
 package model;
 
-public class Player {
 
+// Represents a Player that has a name and can be drafted to a Team
+public class Player {
     private String name;        // Name of the Player
 
     //EFFECTS: Creates a player with a name
@@ -17,8 +18,7 @@ public class Player {
         return name;
     } 
     
-
-
+    
     public String getName(){
         return name;
     }
