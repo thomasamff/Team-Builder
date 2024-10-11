@@ -3,27 +3,27 @@ package model;
 import java.util.ArrayList;
 
 public class TeamList {
-    private ArrayList<Team> teams;
+    private ArrayList<Team> masterlist;
     private static Team undrafted;
 
     // EFFECTS: constructs a teamlist starting with 1 team, undrafted
     public TeamList() {
-        this.teams = new ArrayList<Team>();
+        this.masterlist = new ArrayList<Team>();
         undrafted = new Team("Undrafted");
-        teams.add(undrafted);
+        masterlist.add(undrafted);
 
     }
 
     // MODIFIES: this
     // EFFECTS: adds team to masterlist of teams
     public void addToList(Team newTeam) {
-        teams.add(newTeam);
+        masterlist.add(newTeam);
     }
 
 
     //EFFECTS: takes string s and returns true if team name is in TeamList
     public boolean isTeamInList(String s) {
-        for (Team t : teams) {
+        for (Team t : masterlist) {
             if (s.equals(t.getTeam())) {
                 return false;
             }
@@ -33,7 +33,7 @@ public class TeamList {
 
     //EFFECTS: takes string s and returns true if team name is in TeamList
     public Team changeToTeam(String s) {
-        for (Team t : teams) {
+        for (Team t : masterlist) {
             if (s.equals(t.getTeam())) {
                 return t;
             }
@@ -42,20 +42,27 @@ public class TeamList {
     }
 
     public int getSize() {
-        return teams.size();
+        return masterlist.size();
     }
 
-    // REQUIRES: n > 0 && n < number of Teams in list
+    // REQUIRES: n >= 0 && n < number of Teams in list
     // EFFECTS: returns Team name in spot n
     public String getTeamSpot(int n) {
-        n -= 1;
-        Team t = teams.get(n);
+        Team t = masterlist.get(n);
         String name = t.getTeam();
         return name;
     }
 
     // EFFECTS: returns ArrayList of teams in league
     public ArrayList<Team> getTeamsList() {
-        return teams;
+        return masterlist;
     }
+
+    //REQUIRES: string s must match a team in masterlist
+    //EFFECTS: looks through masterlist for team with matching name and returns Team
+    public Team teamStringToTeam(String s) {
+        return null;
+    }
+
+
 }
