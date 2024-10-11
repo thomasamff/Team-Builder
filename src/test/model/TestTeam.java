@@ -8,6 +8,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 public class TestTeam {
+    private TeamList masterList;
     private Team testTeam;
     private Player p1;
     private Player p2;
@@ -20,6 +21,7 @@ public class TestTeam {
         p1 = new Player("Zay Flowers");
         p2 = new Player("Josh Allen");
         p3 = new Player("Tee Higgins");
+        masterList = new TeamList();
     }
 
     @Test
@@ -84,6 +86,14 @@ public class TestTeam {
 
     }
 
-    
+    @Test
+    void testAddToUndrafted() {
+        Team undrafted = masterList.getTeam(0);
+        testTeam.addPlayer(p1);
+        assertTrue(testTeam.isPlayerOnTeam(p1));
+        testTeam.addToUndrafted(p1);
+        assertTrue(undrafted.isPlayerOnTeam(p1));
+
+    }
     
 }

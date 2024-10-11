@@ -26,7 +26,7 @@ public class Team {
         team.add(p);
     }
 
-    //REQUIRES player must already exist
+    //REQUIRES: player must already exist
     //EFFECTS: adds player to undrafted team
     public void addToUndrafted(Player p) {
         //stub
