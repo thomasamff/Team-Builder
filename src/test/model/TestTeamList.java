@@ -28,7 +28,7 @@ public class TestTeamList {
     @Test
     void testConstructor() {
         assertEquals(1, testTeamList.getSize());
-        assertEquals("Undrafted", testTeamList.getTeamSpot(0));
+        assertEquals("Undrafted", testTeamList.getTeamNameString(0));
 
     }
 
@@ -36,7 +36,7 @@ public class TestTeamList {
     void testAddToList() {
         testTeamList.addToList(t1);
         assertEquals(2, testTeamList.getSize());
-        assertEquals("Baltimore Ravens", testTeamList.getTeamSpot(1));
+        assertEquals("Baltimore Ravens", testTeamList.getTeamNameString(1));
     }
 
     @Test
@@ -45,9 +45,9 @@ public class TestTeamList {
         testTeamList.addToList(t2);
         testTeamList.addToList(t3);
         assertEquals(4, testTeamList.getSize());
-        assertEquals("Baltimore Ravens", testTeamList.getTeamSpot(1));
-        assertEquals("Dallas Cowboys", testTeamList.getTeamSpot(2));
-        assertEquals("New York Jets", testTeamList.getTeamSpot(3));
+        assertEquals("Baltimore Ravens", testTeamList.getTeamNameString(1));
+        assertEquals("Dallas Cowboys", testTeamList.getTeamNameString(2));
+        assertEquals("New York Jets", testTeamList.getTeamNameString(3));
     }
 
     @Test
@@ -65,6 +65,8 @@ public class TestTeamList {
         assertEquals(t1, testTeamList.teamStringToTeam("Baltimore Ravens"));
 
     }
+    
+
 
 }
 
