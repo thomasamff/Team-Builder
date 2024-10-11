@@ -101,7 +101,14 @@ public class TeamMakerApp {
 
     }
 
-    
+    public void editTeam() {
+        showEditMenu();
+
+    }
+
+    public void showEditMenu() {
+        
+    }
 
     // EFFECTS: creates new Player
     public void createPlayer() {
