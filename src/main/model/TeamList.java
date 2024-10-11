@@ -31,11 +31,7 @@ public class TeamList {
         return false;
     }
 
-    //REQUIRES player must already exist
-    //EFFECTS: adds player to undrafted team
-    public void addToUndrafted(Player p) {
-        //stub
-    }
+    
 
     public int getSize() {
         return masterlist.size();

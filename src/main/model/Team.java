@@ -26,6 +26,12 @@ public class Team {
         team.add(p);
     }
 
+    //REQUIRES player must already exist
+    //EFFECTS: adds player to undrafted team
+    public void addToUndrafted(Player p) {
+        //stub
+    }
+
     //REQUIRES: player is on the team
     //MODIFIES: this
     //EFFECTS: removes player from team and adds to team undrafted
@@ -48,7 +54,7 @@ public class Team {
     }
 
     //EFFECTS: gets Team object
-    public ArrayList<Player> getTeam() {
+    public ArrayList<Player> getRosterList() {
         return this.team;
     }
 
