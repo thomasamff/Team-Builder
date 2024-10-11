@@ -90,12 +90,14 @@ public class TeamMakerApp {
             addPlayerToTeam(player);
         }
         else {
+
             System.out.println("\n" + name + " is undrafted");
         }
         
 
     }
 
+    // MODIFIES: this.team
     // EFFECTS: adds player to specified team
     public void addPlayerToTeam(Player p) {
         String name = p.getName();
@@ -103,6 +105,14 @@ public class TeamMakerApp {
         showTeams();
         System.out.println("\n");
         String answer = input.next();
+
+        while (masterList.isTeamInList(answer)){
+            System.out.println("\nThat team doesn't exist. Try another team.");
+            answer = input.next();
+        }
+        Team team = masterList.changeToTeam(answer);
+        team.addPlayer(p);
+            
         System.out.println("\n" + name + " was drafted to " + answer);
         
     }
@@ -116,5 +126,6 @@ public class TeamMakerApp {
         }
 
     }
+
 
 }

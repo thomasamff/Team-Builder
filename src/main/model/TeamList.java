@@ -22,7 +22,17 @@ public class TeamList {
 
 
     //EFFECTS: takes string s and returns true if team name is in TeamList
-    public Team isTeamInList(String s) {
+    public boolean isTeamInList(String s) {
+        for (Team t : teams) {
+            if (s.equals(t.getTeam())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    //EFFECTS: takes string s and returns true if team name is in TeamList
+    public Team changeToTeam(String s) {
         for (Team t : teams) {
             if (s.equals(t.getTeam())) {
                 return t;
