@@ -30,7 +30,8 @@ public class Team {
     //REQUIRES: player must already exist
     //EFFECTS: adds player to undrafted team
     public void addToUndrafted(Player p, TeamList ms) {
-        
+        Team t = ms.getUndrafted();
+        t.addPlayer(p);
     }
 
     //REQUIRES: player is on the team
