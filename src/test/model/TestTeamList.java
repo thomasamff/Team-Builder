@@ -51,26 +51,17 @@ public class TestTeamList {
     }
 
     @Test
-    void testChangeToTeam() {
-        testTeamList.addToList(t1);
-        assertEquals(null,testTeamList.changeToTeam("Dallas Cowboys"));
-        assertEquals(t1,testTeamList.changeToTeam("Baltimore Ravens"));
-        testTeamList.addToList(t2);
-        assertEquals(t2,testTeamList.changeToTeam("Dallas Cowboys"));
-    }
-
-    @Test
     void testIsTeamInList() {
         testTeamList.addToList(t1);
-        assertTrue(testTeamList.isTeamInList("Dallas Cowboys"));
-        assertFalse(testTeamList.isTeamInList("Baltimore Ravens"));
-        testTeamList.addToList(t2);
         assertFalse(testTeamList.isTeamInList("Dallas Cowboys"));
+        assertTrue(testTeamList.isTeamInList("Baltimore Ravens"));
+        testTeamList.addToList(t2);
+        assertTrue(testTeamList.isTeamInList("Dallas Cowboys"));
     }
 
     @Test
     void testTeamStringToTeam() {
-        assertTrue(testTeamList.isTeamInList("Baltimore Ravens"));
+        testTeamList.addToList(t1);
         assertEquals(t1, testTeamList.teamStringToTeam("Baltimore Ravens"));
 
     }

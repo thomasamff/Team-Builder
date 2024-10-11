@@ -31,16 +31,6 @@ public class TeamList {
         return false;
     }
 
-    //EFFECTS: takes string s and returns true if team name is in TeamList
-    public Team changeToTeam(String s) {
-        for (Team t : masterlist) {
-            if (s.equals(t.getTeamName())) {
-                return t;
-            }
-        }
-        return null;
-    }
-
     public int getSize() {
         return masterlist.size();
     }
@@ -59,8 +49,14 @@ public class TeamList {
     }
 
     //REQUIRES: string s must match a team in masterlist
-    //EFFECTS: looks through masterlist for team with matching name and returns Team
+    //EFFECTS: looks through masterlist for team with matching name and returns Team, 
+    //         returns null if Team is not in list.
     public Team teamStringToTeam(String s) {
+        for (Team t : masterlist) {
+            if (s.equals(t.getTeamName())) {
+                return t;
+            }
+        }
         return null;
     }
 
