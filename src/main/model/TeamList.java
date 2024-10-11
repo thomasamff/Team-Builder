@@ -20,20 +20,15 @@ public class TeamList {
         teams.add(newTeam);
     }
 
-    //REQUIRES Team that string s is trying to convert to exists
-    //EFFECTS: changes name from string to type Team 
-    public Team convertToTeam(String s) {
-        return team;
-    }
 
     //EFFECTS: takes string s and returns true if team name is in TeamList
-    public boolean isTeamInList(String s) {
+    public Team isTeamInList(String s) {
         for (Team t : teams) {
             if (s.equals(t.getTeam())) {
-                return true;
+                return t;
             }
         }
-        return false;
+        return null;
     }
 
     public int getSize() {
