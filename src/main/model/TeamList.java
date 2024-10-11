@@ -46,14 +46,6 @@ public class TeamList {
         return null;
     }
 // ---- GETTERS / SETTERS ----
-
-    // REQUIRES: i >=0 , i < masterlist.size();
-    // EFFECTS: returns team object at index i of masterlist
-    public Team getTeam(int i) {
-        return masterlist.get(i);
-    }
-
-
     public int getSize() {
         return masterlist.size();
     }

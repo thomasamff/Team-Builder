@@ -64,7 +64,10 @@ public class TestTeamList {
         testTeamList.addToList(t1);
         assertEquals(t1, testTeamList.teamStringToTeam("Baltimore Ravens"));
 
+        assertEquals(null, testTeamList.teamStringToTeam("BaltimoreRavens"));
     }
+
+    
     
 
 
