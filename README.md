@@ -24,3 +24,5 @@ It does not even need to be in a sport environment, as long as it has the user i
 - As a user, I want to create a person, name them, and add them to a team
 - As a user, I want to see the teams that I have created
 - As a user, I want to see the players I have added to a team
+- As a user, I want to save the teams and players I have made
+- As a user, when I save, I want the Team a Player is assigned to stay
