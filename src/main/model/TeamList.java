@@ -2,8 +2,13 @@ package model;
 
 import java.util.ArrayList;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 // Represents the Masterlist that holds all objects of Team created
-public class TeamList {
+public class TeamList implements Writable{
     private ArrayList<Team> masterlist;     // Masterlist that holds all Team objects
     private static Team undrafted;          // Undrafted Team that is automatically created when constructing TeamList
 
@@ -45,6 +50,19 @@ public class TeamList {
         }
         return null;
     }
+
+    @Override
+    public JSONObject toJson() {
+        return null;
+    }
+
+
+    // EFFECTS: converts Team list to JSON array
+    public JSONArray toJsonArray() {
+        return null;
+    }
+
+
 // ---- GETTERS / SETTERS ----
     public int getSize() {
         return masterlist.size();

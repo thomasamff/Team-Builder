@@ -1,8 +1,10 @@
 package model;
 
+import org.json.JSONObject;
+import persistence.Writable;
 
 // Represents a Player that has a name and can be drafted to a Team
-public class Player {
+public class Player implements Writable{
     private String name;        // Name of the Player
 
     //EFFECTS: constructor, creates a player with a name
@@ -17,6 +19,11 @@ public class Player {
         this.name = newName;
         return name;
     } 
+    
+    @Override
+    public JSONObject toJson() {
+        return null;
+    }
     
 // ---- GETTERS / SETTERS ----
     

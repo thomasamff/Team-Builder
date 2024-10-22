@@ -2,8 +2,12 @@ package model;
 
 import java.util.ArrayList;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+import persistence.Writable;
+
 // Represents a Team that holds an ArrayList of Players. Team can be added to Teamlist
-public class Team {
+public class Team implements Writable{
     private String name;                    // Name of the Team
     private ArrayList<Player> team;         // ArrayList of Player on Team
 
@@ -45,6 +49,17 @@ public class Team {
     //EFFECTS: returns true if player is on team
     public boolean isPlayerOnTeam(Player p) {
         return (team.contains(p));
+    }
+
+
+    @Override
+    public JSONObject toJson() {
+        return null;
+    }
+
+    // EFFECTS: converts Player list to JSON array
+    public JSONArray toJsonArray() {
+        return null;
     }
 
 // ---- GETTERS / SETTERS ----
