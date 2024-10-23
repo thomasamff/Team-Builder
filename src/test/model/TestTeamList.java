@@ -36,6 +36,7 @@ public class TestTeamList {
     void testAddToList() {
         testTeamList.addToList(t1);
         assertEquals(2, testTeamList.getSize());
+        assertEquals(t1, testTeamList.getTeamNum(1));
         assertEquals("Baltimore Ravens", testTeamList.getTeamNameString(1));
     }
 
