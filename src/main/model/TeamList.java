@@ -77,6 +77,11 @@ public class TeamList implements Writable{
         return name;
     }
 
+    // EFFECTS: returns Team at index n
+    public Team getTeamNum(int n) {
+        return null;
+    }
+
 
     // EFFECTS: returns ArrayList of teams in league
     public ArrayList<Team> getTeamsList() {
