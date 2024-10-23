@@ -55,11 +55,7 @@ public class TestJsonWriter extends TestJson{
             w.close();
             JsonReader r = new JsonReader("./data/testGeneralTeamList");
             tlist = r.read();
-            assertEquals(3, tlist.getSize());
-            assertEquals("Undrafted", tlist.getTeamNameString(0));
-            assertEquals("Team 1", tlist.getTeamNameString(1));
-            assertEquals("Player 1",tlist.getTeamNum(1).getRosterNum(0));
-            assertEquals("Team 2", tlist.getTeamNameString(2));
+            testTeamList(tlist);
         } catch (IOException e) {
             fail("Should not have thrown IOException");
         }
