@@ -4,13 +4,14 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import java.io.IOException;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import model.Player;
 import model.Team;
 import model.TeamList;
 
-public class TestJsonWriter {
+public class TestJsonWriter extends TestJson{
 
     @Test
     void testWriterInvalidFile() {
@@ -47,26 +48,20 @@ public class TestJsonWriter {
     void testGeneralTeamList() {
         try {
             TeamList tlist = new TeamList();
-            Team t1 = new Team("Team 1");
-            Player p1 = new Player("Player 1");
-            t1.addPlayer(p1);
-            tlist.addToList(t1);
-            tlist.addToList(new Team("Team 2"));
+            tlist = createIteration(tlist);
             JsonWriter w = new JsonWriter("./data/testGeneralTeamList");
             w.open();
             w.tlWrite(tlist);
             w.close();
-
             JsonReader r = new JsonReader("./data/testGeneralTeamList");
             tlist = r.read();
-
             assertEquals(3, tlist.getSize());
             assertEquals("Undrafted", tlist.getTeamNameString(0));
             assertEquals("Team 1", tlist.getTeamNameString(1));
-            assertTrue(tlist.getTeamNum(1).isPlayerOnTeam(p1));
+            assertEquals("Player 1",tlist.getTeamNum(1).getRosterNum(0));
             assertEquals("Team 2", tlist.getTeamNameString(2));
-
-
+        } catch (IOException e) {
+            fail("Should not have thrown IOException");
         }
     }
         
