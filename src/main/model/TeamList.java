@@ -79,7 +79,7 @@ public class TeamList implements Writable{
 
     // EFFECTS: returns Team at index n
     public Team getTeamNum(int n) {
-        return null;
+        return masterlist.get(n);
     }
 
 
