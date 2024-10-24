@@ -51,11 +51,11 @@ public class TeamList implements Writable{
         return null;
     }
 
-
+    // REQUIRES: masterlist.getSize() < i
     // MODIFIES: this
     // EFEFCTS: deletes team at given index
-    public TeamList deleteTeam(int i) {
-        return null;
+    public void deleteTeam(int i) {
+        masterlist.remove(i);
     }
 
     @Override
