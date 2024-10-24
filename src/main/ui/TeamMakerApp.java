@@ -75,7 +75,7 @@ public class TeamMakerApp {
         } else if (choice.equals("s")) {
             saveState();
         } else if (choice.equals("o")) {
-
+            loadState();
         } else {
             System.out.println("Selection is invalid, try again.\n");
         }
@@ -236,7 +236,16 @@ public class TeamMakerApp {
         }
     }
 
-
+    // MODIFIES: this
     // EFFECTS: loads state
+    private void loadState() {
+        try  {
+            masterList = jsonReader.read();
+            System.out.println("Loaded saved state from " + jsonFile);
+        } catch(IOException e) {
+            System.out.println("Cannot read from file: " + jsonFile);
 
+        }
+    }
+    
 }
