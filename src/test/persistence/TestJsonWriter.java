@@ -3,12 +3,7 @@ package persistence;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.io.IOException;
-
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
-import model.Player;
-import model.Team;
 import model.TeamList;
 
 public class TestJsonWriter extends TestJson{
@@ -29,12 +24,12 @@ public class TestJsonWriter extends TestJson{
     void testBaseTeamList() {
         try {
             TeamList tlist = new TeamList();
-            JsonWriter w = new JsonWriter("./data/testBaseTeamList");
+            JsonWriter w = new JsonWriter("./data/testWriterBaseTeamList.json");
             w.open();
             w.tlWrite(tlist);
             w.close();
 
-            JsonReader r = new JsonReader("./data/testBaseTeamList");
+            JsonReader r = new JsonReader("./data/testWriterBaseTeamList.json");
             tlist = r.read();
 
             assertEquals(1, tlist.getSize());
@@ -49,11 +44,11 @@ public class TestJsonWriter extends TestJson{
         try {
             TeamList tlist = new TeamList();
             tlist = createIteration(tlist);
-            JsonWriter w = new JsonWriter("./data/testGeneralTeamList");
+            JsonWriter w = new JsonWriter("./data/testGeneralTeamList.json");
             w.open();
             w.tlWrite(tlist);
             w.close();
-            JsonReader r = new JsonReader("./data/testGeneralTeamList");
+            JsonReader r = new JsonReader("./data/testGeneralTeamList.json");
             tlist = r.read();
             testTeamList(tlist);
         } catch (IOException e) {

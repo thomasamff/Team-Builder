@@ -22,7 +22,7 @@ public class TestJsonReader extends TestJson{
 
     @Test
     void testBaseTeamList() {
-        JsonReader reader = new JsonReader("./data/testBaseTeamList");
+        JsonReader reader = new JsonReader("./data/testReaderBaseTeamList.json");
         try {
             TeamList tlist = reader.read();
             assertEquals(1, tlist.getSize());
@@ -34,7 +34,7 @@ public class TestJsonReader extends TestJson{
 
     @Test
     void testGeneralTeamList() {
-        JsonReader reader = new JsonReader("./data/testGeneralTeamList");
+        JsonReader reader = new JsonReader("./data/testGeneralTeamList.json");
         try {
             TeamList tlist = reader.read();
             testTeamList(tlist);
