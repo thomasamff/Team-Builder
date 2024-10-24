@@ -46,6 +46,8 @@ public class TeamMakerApp {
         System.out.println("t --> Team options");
         System.out.println("p --> Create Player");
         System.out.println("l --> See listed teams");
+        System.out.println("s --> Save state");
+        System.out.println("o --> Open previous saved state");
         System.out.println("q --> Quit\n");
 
     }
@@ -60,6 +62,10 @@ public class TeamMakerApp {
         } else if (choice.equals("l")) {
             System.out.println("Teams in the league: ");
             showTeams();
+        } else if (choice.equals("s")) {
+
+        } else if (choice.equals("o")) {
+
         } else {
             System.out.println("Selection is invalid, try again.\n");
         }
@@ -208,5 +214,10 @@ public class TeamMakerApp {
     }
 
     
+    // EFFECTS: saves state 
+
+
+
+    // EFFECTS: loads state
 
 }
