@@ -17,8 +17,8 @@ public class JsonWriter {
     }
 
     // MODIFIES: this
-    // EFFECTS: opens the writer, throws IOException when invalid file is created
-    public void open() throws IOException{
+    // EFFECTS: opens the writer, throws FileNotFoundException when invalid file is created
+    public void open() throws FileNotFoundException{
         pWriter = new PrintWriter(new File(location));
     }
 
