@@ -22,7 +22,9 @@ public class Player implements Writable{
     
     @Override
     public JSONObject toJson() {
-        return null;
+        JSONObject jsonObj = new JSONObject();
+        jsonObj.put("name", name);
+        return jsonObj;
     }
     
 // ---- GETTERS / SETTERS ----

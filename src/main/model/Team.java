@@ -54,12 +54,20 @@ public class Team implements Writable{
 
     @Override
     public JSONObject toJson() {
-        return null;
+        JSONObject jsonObj = new JSONObject();
+        jsonObj.put("teamname", name);
+        jsonObj.put("players", playersToJson());
+        return jsonObj;
     }
 
     // EFFECTS: converts Player list to JSON array
-    public JSONArray toJsonArray() {
-        return null;
+    public JSONArray playersToJson() {
+        JSONArray jsonArray = new JSONArray();
+        
+        for (Player p : team) {
+            jsonArray.put(p.toJson());
+        }
+        return jsonArray;
     }
 
 // ---- GETTERS / SETTERS ----
