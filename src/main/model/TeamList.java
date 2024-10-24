@@ -51,15 +51,30 @@ public class TeamList implements Writable{
         return null;
     }
 
+
+    // MODIFIES: this
+    // EFEFCTS: deletes team at given index
+    public TeamList deleteTeam(int i) {
+        return null;
+    }
+
     @Override
     public JSONObject toJson() {
-        return null;
+        JSONObject jsonObj = new JSONObject();
+        jsonObj.put("TeamList", toJsonArray());
+        return jsonObj;
     }
 
 
     // EFFECTS: converts Team list to JSON array
     public JSONArray toJsonArray() {
-        return null;
+        JSONArray jsonArray = new JSONArray();
+        
+        for (Team t : masterlist) {
+            jsonArray.put(t.toJson());
+        }
+
+        return jsonArray;
     }
 
 
