@@ -7,7 +7,7 @@ import org.json.JSONObject;
 import persistence.Writable;
 
 // Represents a Team that holds an ArrayList of Players. Team can be added to Teamlist
-public class Team implements Writable{
+public class Team implements Writable {
     private String name;                    // Name of the Team
     private ArrayList<Player> team;         // ArrayList of Player on Team
 
@@ -27,7 +27,7 @@ public class Team implements Writable{
 
     //MODIFIES: this
     //EFFECTS: adds player to team 
-    public void addPlayer(Player p){
+    public void addPlayer(Player p) {
         team.add(p);
     }
 
@@ -41,7 +41,7 @@ public class Team implements Writable{
     //REQUIRES: player is on the team
     //MODIFIES: this
     //EFFECTS: removes player from team and adds to team undrafted
-    public void dropPlayer(Player p){
+    public void dropPlayer(Player p) {
         team.remove(p);
     }
 
@@ -73,7 +73,7 @@ public class Team implements Writable{
 // ---- GETTERS / SETTERS ----
 
     //EFFECTS: returns team name
-    public String getTeamName(){
+    public String getTeamName() {
         return name; 
     }
 
@@ -84,13 +84,13 @@ public class Team implements Writable{
 
     //REQUIRES: number called needs to be in size of players index
     //EFFECTS: returns player's name 
-    public String getRosterNum(int n){
+    public String getRosterNum(int n) {
         Player p = team.get(n);
         return p.getName(); //stub
     }
 
     //EFFECTS: returns size of team
-    public int getTeamSize(){
+    public int getTeamSize() {
         return team.size(); // stub
     }
 

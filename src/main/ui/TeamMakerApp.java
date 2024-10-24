@@ -146,11 +146,10 @@ public class TeamMakerApp {
     // REQUIRES: team choice must exist in masterList
     // MODIFIES: this
     // EFFECTS: goes to next branch of editTeam choices
-    private void teamEditChoice (String c, Team t) {
+    private void teamEditChoice(String c, Team t) {
         if (c.equals("p")) {
             showPlayersOnTeam(t);
-        }
-        else {
+        } else {
             System.out.println("Selection is invalid, try again.\n");
             showTeamEditChoices(t);
         }
@@ -231,7 +230,7 @@ public class TeamMakerApp {
             jsonWriter.tlWrite(masterList);
             jsonWriter.close();
             System.out.println("Saved state to " + jsonFile);
-        } catch(FileNotFoundException e) {
+        } catch (FileNotFoundException e) {
             System.out.println("Unable to save to file: " + jsonFile);
         }
     }
@@ -242,7 +241,7 @@ public class TeamMakerApp {
         try  {
             masterList = jsonReader.read();
             System.out.println("Loaded saved state from " + jsonFile);
-        } catch(IOException e) {
+        } catch (IOException e) {
             System.out.println("Cannot read from file: " + jsonFile);
 
         }

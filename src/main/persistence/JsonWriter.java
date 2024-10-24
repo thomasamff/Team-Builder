@@ -8,7 +8,7 @@ import model.TeamList;
 // Writes the JSON representative of TeamList to a file
 public class JsonWriter {
     private String location;
-    private PrintWriter pWriter;
+    private PrintWriter printWriter;
 
 
     // EFFECTS: construtor, creates a writer to write to the location file
@@ -18,8 +18,8 @@ public class JsonWriter {
 
     // MODIFIES: this
     // EFFECTS: opens the writer, throws FileNotFoundException when invalid file is created
-    public void open() throws FileNotFoundException{
-        pWriter = new PrintWriter(new File(location));
+    public void open() throws FileNotFoundException {
+        printWriter = new PrintWriter(new File(location));
     }
 
 
@@ -35,14 +35,14 @@ public class JsonWriter {
     // MODIFIES: this
     // EFFECTS: closes the writer
     public void close() {
-        pWriter.close();
+        printWriter.close();
     }
 
 
     // MODIFIES: this
     // EFFECTS: writes string to the file
     public void saveFile(String jsonObj) {
-        pWriter.print(jsonObj);
+        printWriter.print(jsonObj);
     }
 
 }

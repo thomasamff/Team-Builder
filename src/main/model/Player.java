@@ -4,7 +4,7 @@ import org.json.JSONObject;
 import persistence.Writable;
 
 // Represents a Player that has a name and can be drafted to a Team
-public class Player implements Writable{
+public class Player implements Writable {
     private String name;        // Name of the Player
 
     //EFFECTS: constructor, creates a player with a name
@@ -15,7 +15,7 @@ public class Player implements Writable{
 
     //MODIFIES: this
     //EFFECTS: updates player's name with newName
-    public String changeName(String newName){
+    public String changeName(String newName) {
         this.name = newName;
         return name;
     } 
@@ -29,7 +29,7 @@ public class Player implements Writable{
     
 // ---- GETTERS / SETTERS ----
     
-    public String getName(){
+    public String getName() { 
         return name;
     }
 

@@ -23,7 +23,7 @@ public class JsonReader {
     }
 
     // EFFECTS: reads the TeamList file and returns it
-    public TeamList read() throws IOException{
+    public TeamList read() throws IOException {
         String jsonFile = readSFile(source);
         JSONObject jsonObj = new JSONObject(jsonFile);
         return parseTeamList(jsonObj);

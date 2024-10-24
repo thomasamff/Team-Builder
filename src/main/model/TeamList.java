@@ -8,7 +8,7 @@ import org.json.JSONObject;
 import persistence.Writable;
 
 // Represents the Masterlist that holds all objects of Team created
-public class TeamList implements Writable{
+public class TeamList implements Writable {
     private ArrayList<Team> masterlist;     // Masterlist that holds all Team objects
     private static Team undrafted;          // Undrafted Team that is automatically created when constructing TeamList
 
@@ -105,7 +105,7 @@ public class TeamList implements Writable{
 
 
     // EFFECTS: returns Undraftedteam
-    public Team getUndrafted(){
+    public Team getUndrafted() {
         return masterlist.get(0);
     }
 }
