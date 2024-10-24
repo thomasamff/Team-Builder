@@ -69,6 +69,13 @@ public class TestTeamList {
     }
 
     
+    @Test
+    void testDeleteTeam() {
+        assertEquals(1, testTeamList.getSize());
+        testTeamList.deleteTeam(0);
+        assertEquals(0, testTeamList.getSize());
+    }
+    
     
 
 
