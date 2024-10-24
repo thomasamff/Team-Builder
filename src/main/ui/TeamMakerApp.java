@@ -3,27 +3,37 @@ package ui;
 import java.util.Scanner;
 
 import model.Team;
+
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.ArrayList;
 import model.Player;
 import model.TeamList;
+import persistence.JsonReader;
+import persistence.JsonWriter;
 
 // Team Maker Application
 public class TeamMakerApp {
     private Scanner input;
     private TeamList masterList;
+    private JsonWriter jsonWriter;
+    private JsonReader jsonReader;
+    private static final String jsonFile = "./data/teamlistFile.json";
 
     // EFFECTS: runs the teamMaker
     public TeamMakerApp() {
+        input = new Scanner(System.in);
+        masterList = new TeamList();
+        jsonWriter = new JsonWriter("./data/teamlistFile.json");
+        jsonReader = new JsonReader("./data/teamlistFile.json");
         runTeamMaker();
     }
 
     // MODIFIES: this
     // EFFECTS: processes user's inputs for menu
-    public void runTeamMaker() {
+    private void runTeamMaker() {
         boolean keepRunning = true;
         String choice = null;
-        masterList = new TeamList();
-        input = new Scanner(System.in);
         input.useDelimiter("\r?\n|\r");
         System.out.println("\nINPUTS MUST BE CASE-SENSITIVE AND INCLUDE ANY CHARACTERS/SPACES PREVIOUSLY USED");
         while (keepRunning) {
@@ -41,7 +51,7 @@ public class TeamMakerApp {
     }
 
     // EFFECTS: shows main menu options to user
-    public void showMenu() {
+    private void showMenu() {
         System.out.println("\nChoose from: ");
         System.out.println("t --> Team options");
         System.out.println("p --> Create Player");
@@ -54,7 +64,7 @@ public class TeamMakerApp {
 
     // MODIFIES: this
     // EFFECTS: takes user input to desired function
-    public void menuChoice(String choice) {
+    private void menuChoice(String choice) {
         if (choice.equals("t")) {
             showTeamMenu();
         } else if (choice.equals("p")) {
@@ -63,7 +73,7 @@ public class TeamMakerApp {
             System.out.println("Teams in the league: ");
             showTeams();
         } else if (choice.equals("s")) {
-
+            saveState();
         } else if (choice.equals("o")) {
 
         } else {
@@ -73,7 +83,7 @@ public class TeamMakerApp {
     }
 
     // EFFECTS: shows team menu options to user
-    public void showTeamMenu() {
+    private void showTeamMenu() {
         System.out.println("\nChoose from: ");
         System.out.println("c --> Create Team");
         System.out.println("e --> Edit Team");
@@ -84,7 +94,7 @@ public class TeamMakerApp {
 
     // MODIFIES: this
     // EFFECTS: takes user input to desired function
-    public void teamMenuChoice(String choice) {
+    private void teamMenuChoice(String choice) {
         if (choice.equals("c")) {
             createTeam();
         } else if (choice.equals("e")) {
@@ -100,7 +110,7 @@ public class TeamMakerApp {
 
     // MODIFIES: this
     // EFFECTS: creates new team named by user input
-    public void createTeam() {
+    private void createTeam() {
         System.out.println("\nEnter a name for Team: ");
         String name = input.nextLine();
         Team team = new Team(name);
@@ -111,7 +121,7 @@ public class TeamMakerApp {
 
     // MODIFIES: this
     // EFFECTS: displays Teams to edit and options for Teams by users
-    public void editTeam() {
+    private void editTeam() {
         System.out.println("\nEnter Team to edit: ");
         showTeams();
         String choice = input.nextLine();
@@ -124,7 +134,7 @@ public class TeamMakerApp {
     // REQUIRES: team choice must exist in masterList
     // MODIFIES: this
     // EFFECTS: displays edit choices menu to user
-    public void showTeamEditChoices(Team team) {
+    private void showTeamEditChoices(Team team) {
         System.out.println("\nChoose from: ");
         System.out.println("p --> Show players on " + team.getTeamName());
         System.out.println(" ");
@@ -136,7 +146,7 @@ public class TeamMakerApp {
     // REQUIRES: team choice must exist in masterList
     // MODIFIES: this
     // EFFECTS: goes to next branch of editTeam choices
-    public void teamEditChoice (String c, Team t) {
+    private void teamEditChoice (String c, Team t) {
         if (c.equals("p")) {
             showPlayersOnTeam(t);
         }
@@ -148,7 +158,7 @@ public class TeamMakerApp {
 
     // MODIFIES: this
     // EFFECTS: creates new Player
-    public void createPlayer() {
+    private void createPlayer() {
         System.out.println("Enter a name for Player: ");
         String name = input.nextLine();
         Player player = new Player(name);
@@ -168,7 +178,7 @@ public class TeamMakerApp {
 
     // MODIFIES: this, team
     // EFFECTS: adds player to specified team
-    public void addPlayerToTeam(Player p) {
+    private void addPlayerToTeam(Player p) {
         String name = p.getName();
         System.out.println("\nEnter team to draft " + name + " to");
         showTeams();
@@ -188,7 +198,7 @@ public class TeamMakerApp {
 
 
     // EFFECTS: lists teams created so far
-    public void showTeams() {
+    private void showTeams() {
         ArrayList<Team> activeTeams = masterList.getTeamsList();
         for (Team team : activeTeams) {
             System.out.println("- " + team.getTeamName());
@@ -199,7 +209,7 @@ public class TeamMakerApp {
 
 
     // EFFECTS: lists players on given team
-    public void showPlayersOnTeam(Team t) {
+    private void showPlayersOnTeam(Team t) {
         ArrayList<Player> players = t.getRosterList();
         if (players.isEmpty()) {
             System.out.println("\nThere are no players on " + t.getTeamName() + ". ");
@@ -215,7 +225,16 @@ public class TeamMakerApp {
 
     
     // EFFECTS: saves state 
-
+    private void saveState() {
+        try  {
+            jsonWriter.open();
+            jsonWriter.tlWrite(masterList);
+            jsonWriter.close();
+            System.out.println("Saved state to " + jsonFile);
+        } catch(FileNotFoundException e) {
+            System.out.println("Unable to save to file: " + jsonFile);
+        }
+    }
 
 
     // EFFECTS: loads state
