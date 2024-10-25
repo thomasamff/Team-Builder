@@ -13,7 +13,7 @@ public class TestJsonReader extends TestJson{
         JsonReader reader = new JsonReader("./data/noFile.json");
         try {
             TeamList tlist = reader.read();
-            fail("expected IOException");   
+            fail("expected IOException"); 
         } catch (IOException e) {
             // passed 
         }

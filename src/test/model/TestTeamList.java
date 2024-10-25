@@ -7,6 +7,9 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
+
+import java.util.ArrayList;
+
 import static org.junit.Assert.assertFalse;
 
  
@@ -76,6 +79,12 @@ public class TestTeamList {
         assertEquals(0, testTeamList.getSize());
     }
     
+    @Test
+    void testGetTeamsList() {
+        testTeamList.addToList(t1);
+        ArrayList<Team> tlist = testTeamList.getTeamsList();
+        assertEquals(t1, tlist.get(1));
+    }
     
 
 

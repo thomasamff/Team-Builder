@@ -2,6 +2,9 @@ package model;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.ArrayList;
+
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -95,5 +98,12 @@ public class TestTeam {
         assertTrue(undrafted.isPlayerOnTeam(p1));
 
     }
-    
+
+    @Test 
+    void testGetRosterList() {
+        testTeam.addPlayer(p1);
+        ArrayList<Player> plist = testTeam.getRosterList();
+        assertEquals(p1, plist.get(0));
+    }
+
 }
