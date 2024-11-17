@@ -18,9 +18,15 @@ public class TeamMakerUI extends JFrame {
     private void initializeScreen() {
         setLayout(new BorderLayout());
         setMinimumSize(new Dimension(WIDTH, HEIGHT));
+        drawDetails();
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
         setVisible(true);
+        
+    }
+
+    //EFFECTS: draws the display on the screen
+    private void drawDetails() {
         
     }
 
