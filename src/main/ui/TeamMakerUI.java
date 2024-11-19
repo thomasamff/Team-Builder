@@ -9,6 +9,7 @@ public class TeamMakerUI extends JFrame {
     public static final int HEIGHT = 700;
 
     public TeamMakerUI() {
+        super("Team Maker");
         initializeScreen();
     }
 
@@ -16,19 +17,26 @@ public class TeamMakerUI extends JFrame {
     //MODIFIES: this
     //EFFECTS: creates the JFrame tab where the TeamMakerUI will operate
     private void initializeScreen() {
+
         setLayout(new BorderLayout());
         setMinimumSize(new Dimension(WIDTH, HEIGHT));
-        drawDetails();
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        createBackground();
+        
         setLocationRelativeTo(null);
+        setResizable(false);
         setVisible(true);
         
     }
 
-    //EFFECTS: draws the display on the screen
-    private void drawDetails() {
-        
+    private void createBackground() {
+        getContentPane().add(new Drawing());
+
     }
+
+
+
 
     
 
