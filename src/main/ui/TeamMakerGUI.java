@@ -200,8 +200,11 @@ public class TeamMakerGUI {
 
             }
         });
-
         setUpEnterButton();
+    }
+
+    // EFFECTS: sets up enter button
+    private void setUpEnterButton() {
         enterButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -219,12 +222,6 @@ public class TeamMakerGUI {
                 enterTextField.setText("");
             }
         });
-
-    }
-
-    // EFFECTS: sets up enter button
-    private void setUpEnterButton() {
-        
     }
 
     // EFFECTS: sets up team options button
@@ -249,7 +246,6 @@ public class TeamMakerGUI {
 
             }
         });
-
         seePlayers.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -261,7 +257,6 @@ public class TeamMakerGUI {
                 }
             }
         });
-
     }
 
     // EFFECTS: handles create team enter button
@@ -339,6 +334,13 @@ public class TeamMakerGUI {
         return s;
 
     }
+
+    // EFFECTS: turns all editable buttons/text invisible
+    private void setEditableOff() {
+
+    }
+
+
 
     public static void main(String[] args) {
         SwingUtilities.invokeLater(new Runnable() {
