@@ -29,7 +29,7 @@ public class TeamMakerGUI {
     private final JPanel mainPanel = new JPanel();
     private final JButton addTeam = new JButton("Create a Team");
     private final JButton addPlayer = new JButton("Create a Player");
-    private final JTextField enterTextField = new JTextField();
+    private final JTextField enterTextField = new JTextField("");
     private final JLabel enterText = new JLabel("Typing bar: ");
     private final JLabel teamlistText = new JLabel("List of created Teams");
     private final JButton enterButton = new JButton("ENTER");
@@ -43,6 +43,7 @@ public class TeamMakerGUI {
 
     private boolean playerbool = false;
     private final JLabel playerEnterText = new JLabel("Enter a Player Name: ");
+    private final JLabel playerOptionText = new JLabel("Enter Team name to add to or click Undrafted ");
     private final JButton addToTeam = new JButton("Draft to Team");
     private final JButton undraftedButton = new JButton("Undrafted");
 
@@ -131,6 +132,11 @@ public class TeamMakerGUI {
         mainPanel.add(playerEnterText);
         playerEnterText.setVisible(false);
 
+        playerOptionText.setBounds(350, 500, 500, 60);
+        playerOptionText.setFont(new Font("Arial", Font.BOLD, 18));
+        mainPanel.add(playerOptionText);
+        playerOptionText.setVisible(false);
+
         enterText.setBounds(350, 500, 200, 60);
         enterText.setFont(new Font("Arial", Font.BOLD, 18));
         mainPanel.add(enterText);
@@ -138,6 +144,8 @@ public class TeamMakerGUI {
         teamlistText.setBounds(50, 50, 250, 60);
         teamlistText.setFont(new Font("Arial", Font.BOLD, 20));
         mainPanel.add(teamlistText);
+
+        
 
     }
 
@@ -196,23 +204,31 @@ public class TeamMakerGUI {
                     teamEnterText.setVisible(false);
                     enterText.setVisible(true);
                     teambool = false;
+                    enterTextField.setEditable(false);
 
                 }
                 if (playerbool) {
                     Player p = new Player(name);
-                    
+                    createPlayer();
+
 
                 }
                 enterTextField.setText("");
-                enterTextField.setEditable(false);
+                
 
             }
         });
+
+        
 
     }
 
     // EFFECTS: handles create player options
     private void createPlayer() {
+        addToTeam.setVisible(true);
+        undraftedButton.setVisible(true);
+        playerEnterText.setVisible(false);
+        playerOptionText.setVisible(true);
 
     }
 
