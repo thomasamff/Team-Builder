@@ -1,6 +1,8 @@
 package ui;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Font;
 
 import javax.swing.*;
 
@@ -9,13 +11,17 @@ public class TeamMakerGUI {
     // home screen
     private final JFrame frame = new JFrame("Team Maker");
     private final JPanel panelCont = new JPanel();
-    
+    private final JPanel homePanel = new JPanel();
+    private final JButton mainButton = new JButton("Start Team Maker");
 
     // add screen
     private final JPanel addPanel = new JPanel();
 
+
+    // EFFECTS: sets up the layout of all the panels
     public TeamMakerGUI() {
         panelCont.setLayout(new BorderLayout());
+        panelCont.add(homePanel);
 
         setUpHomePanel();
 
@@ -29,6 +35,12 @@ public class TeamMakerGUI {
 
     // EFFECTS: sets home screen
     private void setUpHomePanel() {
+        homePanel.setLayout(null);
+        homePanel.setBackground(new Color(204, 153, 255));
+        mainButton.setBounds(175, 250, 620, 160);
+        mainButton.setFont(new Font("Arial", Font.BOLD, 40));
+        homePanel.add(mainButton);
+
 
     }
 
