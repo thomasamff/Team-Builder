@@ -207,18 +207,13 @@ public class TeamMakerGUI {
             public void actionPerformed(ActionEvent e) {
                 String name = enterTextField.getText();
                 if (createTeamBool) {
-                    Team team = new Team(name);
-                    teamlist.addToList(team);
-                    listArea.setText(updateTeamList());
-                    teamEnterText.setVisible(false);
-                    enterText.setVisible(true);
-                    createTeamBool = false;
-                    enterTextField.setEditable(false);
-                    
-
+                    createTeam(new Team(name));
                 }
                 if (playerbool) {
                     createPlayer(new Player(name));
+                }
+                if (seePlayerBool) {
+                    seeTeam(name);
                 }
                 enterTextField.setText("");
                 
@@ -271,7 +266,12 @@ public class TeamMakerGUI {
 
     // EFFECTS: handles create team enter button
     private void createTeam(Team t) {
-
+        teamlist.addToList(t);
+        listArea.setText(updateTeamList());
+        teamEnterText.setVisible(false);
+        enterText.setVisible(true);
+        createTeamBool = false;
+        enterTextField.setEditable(false);
     }
 
 
@@ -301,6 +301,11 @@ public class TeamMakerGUI {
         });
 
         
+
+    }
+
+    // EFFECTS: handles see players enter button
+    private void seePlayers(String s) {
 
     }
 
