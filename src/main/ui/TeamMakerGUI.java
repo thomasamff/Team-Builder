@@ -1,6 +1,7 @@
 package ui;
 
 import java.awt.BorderLayout;
+import java.awt.CardLayout;
 import java.awt.Color;
 import java.awt.Font;
 
@@ -8,22 +9,38 @@ import javax.swing.*;
 
 public class TeamMakerGUI {
 
+    private final CardLayout cardLayout = new CardLayout();
+
     // home screen
     private final JFrame frame = new JFrame("Team Maker");
-    private final JPanel panelCont = new JPanel();
+    private final JPanel masterPanel = new JPanel();
     private final JPanel homePanel = new JPanel();
     private final JButton mainButton = new JButton("Start Team Maker");
 
+    // main screen
+    private final JPanel mainPanel = new JPanel();
+    private final JButton addTeam = new JButton("Create a Team");
+    private final JButton addPlayer = new JButton("Create a Player");
+    private final JTextField enterTextField = new JTextField();
+    private final JLabel enterText = new JLabel("Enter a name");
+    private final JButton enterButton = new JButton("ENTER");
+
+    // add screen
+    private final JPanel addPanel = new JPanel();
+
     // EFFECTS: sets up the layout of all the panels
     public TeamMakerGUI() {
-        panelCont.setLayout(new BorderLayout());
-        panelCont.add(homePanel);
+        masterPanel.setLayout(cardLayout);
+        masterPanel.add(homePanel, "1");
+        masterPanel.add(mainPanel, "2");
+
+        cardLayout.show(masterPanel, "2");
 
         setUpHomePanel();
         setUpMainPanel();
 
 
-        frame.add(panelCont);
+        frame.add(masterPanel);
         frame.setSize(1000, 700);
         frame.setResizable(false);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -42,7 +59,14 @@ public class TeamMakerGUI {
 
     // EFFECTS: sets up main screen
     private void setUpMainPanel() {
-    
+        mainPanel.setLayout(null);
+        mainPanel.setBackground(new Color(204, 153, 255));
+        addMainButtons();
+    }
+
+    // EFFECTS: adds buttons to main screen
+    private void addMainButtons() {
+        
     }
 
     public static void main(String[] args) {
