@@ -106,6 +106,7 @@ public class TeamMakerGUI {
         enterTextField.setBounds(350, 550, 400, 60);
         enterTextField.setFont(new Font("Arial", Font.BOLD, 18));
         mainPanel.add(enterTextField);
+        enterTextField.setEditable(false);
 
         teamEnterText.setBounds(350, 500, 500, 60);
         teamEnterText.setFont(new Font("Arial", Font.BOLD, 18));
@@ -159,9 +160,13 @@ public class TeamMakerGUI {
                     Team team = new Team(name);
                     teamlist.addToList(team);
                     listArea.setText(updateTextList());
+                    teamEnterText.setVisible(false);
+                    enterText.setVisible(true);
+
                 }
-                
-                
+                enterTextField.setText("");
+                enterTextField.setEditable(false);
+
 
             }
         });
@@ -169,7 +174,17 @@ public class TeamMakerGUI {
         
     }
 
-    
+    // EFFECTS: updates scroll list
+    private String updateTextList() {
+        String s = "";
+        List<Team> tlist = teamlist.getTeamsList();
+        for (Team t : tlist) {
+            s += t.getTeamName() + "\n";
+        }
+
+        return s;
+        
+    }
     public static void main(String[] args) {
         SwingUtilities.invokeLater(new Runnable() {
             @Override
