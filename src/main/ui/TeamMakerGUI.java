@@ -7,6 +7,10 @@ import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.List;
+
+import model.TeamList;
+import model.Team;
 
 import javax.swing.*;
 
@@ -25,11 +29,17 @@ public class TeamMakerGUI {
     private final JButton addTeam = new JButton("Create a Team");
     private final JButton addPlayer = new JButton("Create a Player");
     private final JTextField enterTextField = new JTextField();
-    private final JLabel enterText = new JLabel("Enter a name");
+    private final JLabel enterText = new JLabel("Typing bar: ");
     private final JLabel teamlistText = new JLabel("List of created Teams");
     private final JButton enterButton = new JButton("ENTER");
-    private final JTextArea listArea = new JTextArea(20,1);
-    private final JScrollPane listScroll = new JScrollPane(listArea, JScrollPane.VERTICAL_SCROLLBAR_ALWAYS, JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+    private final JTextArea listArea = new JTextArea(20, 1);
+    private final JScrollPane listScroll = new JScrollPane(listArea, JScrollPane.VERTICAL_SCROLLBAR_ALWAYS,
+            JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+
+    private boolean teambool = false;
+    private final JLabel teamEnterText = new JLabel("Enter a Team Name: ");
+    private TeamList teamlist = new TeamList();
+
 
     // add screen
     private final JPanel addPanel = new JPanel();
@@ -45,7 +55,6 @@ public class TeamMakerGUI {
         setUpHomePanel();
         setUpMainPanel();
         setUpButtonPressed();
-
 
         frame.add(masterPanel);
         frame.setSize(1000, 700);
@@ -70,7 +79,8 @@ public class TeamMakerGUI {
         mainPanel.setBackground(new Color(204, 153, 255));
         addMainButtons();
         addText();
-        mainPanel.add(listScroll);
+        setUpListScroll();
+
     }
 
     // EFFECTS: adds buttons to main screen
@@ -83,14 +93,24 @@ public class TeamMakerGUI {
         addPlayer.setFont(new Font("Arial", Font.BOLD, 20));
         mainPanel.add(addPlayer);
 
-    }
+        enterButton.setBounds(760,552, 120, 55);
+        enterButton.setFont(new Font("Arial", Font.BOLD, 18));
+        mainPanel.add(enterButton);
+        
 
+
+    }
 
     // EFFECTS: adds typing box on the main screen
     private void addText() {
-        enterTextField.setBounds(350, 550, 500, 60);
+        enterTextField.setBounds(350, 550, 400, 60);
         enterTextField.setFont(new Font("Arial", Font.BOLD, 18));
         mainPanel.add(enterTextField);
+
+        teamEnterText.setBounds(350, 500, 500, 60);
+        teamEnterText.setFont(new Font("Arial", Font.BOLD, 18));
+        mainPanel.add(teamEnterText);
+        teamEnterText.setVisible(false);
 
         enterText.setBounds(350, 500, 200, 60);
         enterText.setFont(new Font("Arial", Font.BOLD, 18));
@@ -99,13 +119,24 @@ public class TeamMakerGUI {
         teamlistText.setBounds(50, 50, 250, 60);
         teamlistText.setFont(new Font("Arial", Font.BOLD, 20));
         mainPanel.add(teamlistText);
+
+        
     }
 
-    //EFFECTS: responsible for buttons pressed in program
+    // EFFECTS: sets up scroll panel for list of player/teams
+    private void setUpListScroll() {
+        listArea.setText(teamlist.getTeamNameString(0));
+        listArea.setFont(new Font("Arial", Font.BOLD, 19));
+        listArea.setEditable(false);
+        listScroll.setBounds(50, 100, 250, 525);
+        mainPanel.add(listScroll);
+    }
+
+    // EFFECTS: responsible for buttons pressed in program
     private void setUpButtonPressed() {
         mainButton.addActionListener(new ActionListener() {
             @Override
-            public void actionPerformed(ActionEvent a) {
+            public void actionPerformed(ActionEvent e) {
                 cardLayout.show(masterPanel, "2");
             }
         });
@@ -113,14 +144,32 @@ public class TeamMakerGUI {
         addTeam.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                enterText.setVisible(false);
+                teamEnterText.setVisible(true);
+                teambool = true;
+                enterTextField.setEditable(true);
+            }
+        });
+
+        enterButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                if (teambool) {
+                    String name = enterTextField.getText();
+                    Team team = new Team(name);
+                    teamlist.addToList(team);
+                    listArea.setText(updateTextList());
+                }
+                
+                
 
             }
         });
+
+        
     }
 
     
-    
-
     public static void main(String[] args) {
         SwingUtilities.invokeLater(new Runnable() {
             @Override
