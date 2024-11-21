@@ -190,6 +190,8 @@ public class TeamMakerGUI {
             @Override
             public void actionPerformed(ActionEvent e) {
                 if (!createTeamBool) {
+                    seePlayers.setVisible(false);
+                    addTeam.setVisible(false);
                     enterText.setVisible(false);
                     playerEnterText.setVisible(true);
                     playerbool = true;
