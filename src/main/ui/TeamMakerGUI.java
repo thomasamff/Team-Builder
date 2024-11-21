@@ -70,11 +70,11 @@ public class TeamMakerGUI {
 
     // EFFECTS: adds buttons to main screen
     private void addMainButtons() {
-        addTeam.setBounds(350, 170, 200, 60);
+        addTeam.setBounds(350, 125, 200, 60);
         addTeam.setFont(new Font("Arial", Font.BOLD, 20));
         mainPanel.add(addTeam);
 
-        addPlayer.setBounds(350, 250, 200, 60);
+        addPlayer.setBounds(350, 200, 200, 60);
         addPlayer.setFont(new Font("Arial", Font.BOLD, 20));
         mainPanel.add(addPlayer);
 
@@ -83,7 +83,13 @@ public class TeamMakerGUI {
 
     // EFFECTS: adds typing box on the main screen
     private void addTypingBox() {
+        enterTextField.setBounds(350, 550, 500, 60);
+        enterTextField.setFont(new Font("Arial", Font.BOLD, 18));
+        mainPanel.add(enterTextField);
 
+        enterText.setBounds(350, 500, 200, 60);
+        enterText.setFont(new Font("Arial", Font.BOLD, 18));
+        mainPanel.add(enterText);
     }
 
     //EFFECTS: responsible for buttons pressed in program
