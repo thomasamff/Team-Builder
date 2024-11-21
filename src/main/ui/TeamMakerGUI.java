@@ -269,6 +269,12 @@ public class TeamMakerGUI {
     
     }
 
+    // EFFECTS: handles create team enter button
+    private void createTeam(Team t) {
+
+    }
+
+
     // EFFECTS: handles create player options
     private void createPlayer(Player p) {
         String teamName = enterTextField.getText();
