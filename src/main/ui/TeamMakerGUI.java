@@ -205,15 +205,14 @@ public class TeamMakerGUI {
                     enterText.setVisible(true);
                     teambool = false;
                     enterTextField.setEditable(false);
+                    
 
                 }
                 if (playerbool) {
-                    Player p = new Player(name);
-                    createPlayer();
-
-
+                    createPlayer(new Player(name));
                 }
                 enterTextField.setText("");
+                
                 
 
             }
@@ -224,11 +223,31 @@ public class TeamMakerGUI {
     }
 
     // EFFECTS: handles create player options
-    private void createPlayer() {
+    private void createPlayer(Player p) {
+        String teamName = enterTextField.getText();
         addToTeam.setVisible(true);
         undraftedButton.setVisible(true);
         playerEnterText.setVisible(false);
         playerOptionText.setVisible(true);
+
+        undraftedButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                Team t = teamlist.getUndrafted();
+                t.addPlayer(p);
+                
+            }
+        });
+
+        addToTeam.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                Team t = teamlist.teamStringToTeam(teamName);
+                t.addPlayer(p);
+            }
+        });
+
+        
 
     }
 
