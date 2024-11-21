@@ -4,6 +4,8 @@ import java.awt.BorderLayout;
 import java.awt.CardLayout;
 import java.awt.Color;
 import java.awt.Font;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 import javax.swing.*;
 
@@ -34,7 +36,7 @@ public class TeamMakerGUI {
         masterPanel.add(homePanel, "1");
         masterPanel.add(mainPanel, "2");
 
-        cardLayout.show(masterPanel, "2");
+        cardLayout.show(masterPanel, "1");
 
         setUpHomePanel();
         setUpMainPanel();
@@ -63,6 +65,7 @@ public class TeamMakerGUI {
         mainPanel.setLayout(null);
         mainPanel.setBackground(new Color(204, 153, 255));
         addMainButtons();
+        addTypingBox();
     }
 
     // EFFECTS: adds buttons to main screen
@@ -74,11 +77,23 @@ public class TeamMakerGUI {
         addPlayer.setBounds(350, 250, 200, 60);
         addPlayer.setFont(new Font("Arial", Font.BOLD, 20));
         mainPanel.add(addPlayer);
+
+    }
+
+
+    // EFFECTS: adds typing box on the main screen
+    private void addTypingBox() {
+
     }
 
     //EFFECTS: responsible for buttons pressed in program
     private void setUpButtonPressed() {
-        
+        mainButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent a) {
+                cardLayout.show(masterPanel, "2");
+            }
+        });
     }
 
     public static void main(String[] args) {
