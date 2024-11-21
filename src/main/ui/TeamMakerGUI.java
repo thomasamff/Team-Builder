@@ -201,6 +201,7 @@ public class TeamMakerGUI {
             }
         });
 
+        setUpEnterButton();
         enterButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -214,13 +215,16 @@ public class TeamMakerGUI {
                 }
                 if (seePlayerBool) {
                     listArea.setText(seeTeam(name));
-                    
                 }
                 enterTextField.setText("");
-
             }
         });
 
+    }
+
+    // EFFECTS: sets up enter button
+    private void setUpEnterButton() {
+        
     }
 
     // EFFECTS: sets up team options button
