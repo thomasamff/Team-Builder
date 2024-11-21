@@ -4,6 +4,7 @@ import java.awt.BorderLayout;
 import java.awt.CardLayout;
 import java.awt.Color;
 import java.awt.Font;
+import java.awt.Graphics;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
@@ -25,7 +26,10 @@ public class TeamMakerGUI {
     private final JButton addPlayer = new JButton("Create a Player");
     private final JTextField enterTextField = new JTextField();
     private final JLabel enterText = new JLabel("Enter a name");
+    private final JLabel teamlistText = new JLabel("List of created Teams");
     private final JButton enterButton = new JButton("ENTER");
+    private final JTextArea listArea = new JTextArea(20,1);
+    private final JScrollPane listScroll = new JScrollPane(listArea, JScrollPane.VERTICAL_SCROLLBAR_ALWAYS, JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
 
     // add screen
     private final JPanel addPanel = new JPanel();
@@ -65,7 +69,8 @@ public class TeamMakerGUI {
         mainPanel.setLayout(null);
         mainPanel.setBackground(new Color(204, 153, 255));
         addMainButtons();
-        addTypingBox();
+        addText();
+        mainPanel.add(listScroll);
     }
 
     // EFFECTS: adds buttons to main screen
@@ -82,7 +87,7 @@ public class TeamMakerGUI {
 
 
     // EFFECTS: adds typing box on the main screen
-    private void addTypingBox() {
+    private void addText() {
         enterTextField.setBounds(350, 550, 500, 60);
         enterTextField.setFont(new Font("Arial", Font.BOLD, 18));
         mainPanel.add(enterTextField);
@@ -90,6 +95,10 @@ public class TeamMakerGUI {
         enterText.setBounds(350, 500, 200, 60);
         enterText.setFont(new Font("Arial", Font.BOLD, 18));
         mainPanel.add(enterText);
+
+        teamlistText.setBounds(50, 50, 250, 60);
+        teamlistText.setFont(new Font("Arial", Font.BOLD, 20));
+        mainPanel.add(teamlistText);
     }
 
     //EFFECTS: responsible for buttons pressed in program
@@ -100,7 +109,17 @@ public class TeamMakerGUI {
                 cardLayout.show(masterPanel, "2");
             }
         });
+
+        addTeam.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+
+            }
+        });
     }
+
+    
+    
 
     public static void main(String[] args) {
         SwingUtilities.invokeLater(new Runnable() {
