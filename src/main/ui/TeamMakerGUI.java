@@ -305,8 +305,15 @@ public class TeamMakerGUI {
     }
 
     // EFFECTS: handles see players enter button
-    private void seePlayers(String s) {
-
+    private String seeTeam(String s) {
+        String text = "";
+        Team t = teamlist.teamStringToTeam(s);
+        List<Player> plist = t.getRosterList();
+        for (Player p : plist) {
+            text += p.getName() + "\n";
+        }
+        return text;
+        
     }
 
     // EFFECTS: updates scroll list
