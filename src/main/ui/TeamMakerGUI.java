@@ -39,6 +39,7 @@ public class TeamMakerGUI {
 
     private boolean teambool = false;
     private final JButton addTeam = new JButton("Create a Team");
+    private final JButton seePlayers = new JButton("View Team Roster");
     private final JLabel teamEnterText = new JLabel("Enter a Team Name: ");
     private TeamList teamlist = new TeamList();
 
@@ -120,6 +121,11 @@ public class TeamMakerGUI {
         undraftedButton.setVisible(false);
 
 
+
+    }
+
+    // EFFECTS: sets up team options button
+    private void setUpTeamOptions() {
 
     }
 
@@ -215,7 +221,7 @@ public class TeamMakerGUI {
                 if (teambool) {
                     Team team = new Team(name);
                     teamlist.addToList(team);
-                    listArea.setText(updateTextList());
+                    listArea.setText(updateTeamList());
                     teamEnterText.setVisible(false);
                     enterText.setVisible(true);
                     teambool = false;
@@ -267,7 +273,7 @@ public class TeamMakerGUI {
     }
 
     // EFFECTS: updates scroll list
-    private String updateTextList() {
+    private String updateTeamList() {
         String s = "";
         List<Team> tlist = teamlist.getTeamsList();
         for (Team t : tlist) {
