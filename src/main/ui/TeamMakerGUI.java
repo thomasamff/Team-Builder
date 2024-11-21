@@ -47,6 +47,7 @@ public class TeamMakerGUI {
     private boolean playerbool = false;
     private final JLabel playerEnterText = new JLabel("Enter a Player Name: ");
     private final JLabel playerOptionText = new JLabel("Enter Team name to add to or click Undrafted ");
+    private final JLabel confirmationText = new JLabel(" was added to ");
     private final JButton addToTeam = new JButton("Draft to Team");
     private final JButton undraftedButton = new JButton("Undrafted");
 
@@ -109,13 +110,11 @@ public class TeamMakerGUI {
         addToTeam.setFont(new Font("Arial", Font.BOLD, 16));
         mainPanel.add(addToTeam);
         addToTeam.setVisible(false);
-        
+
         undraftedButton.setBounds(555, 615, 170, 35);
         undraftedButton.setFont(new Font("Arial", Font.BOLD, 16));
         mainPanel.add(undraftedButton);
         undraftedButton.setVisible(false);
-
-
 
     }
 
@@ -166,8 +165,6 @@ public class TeamMakerGUI {
         teamlistText.setFont(new Font("Arial", Font.BOLD, 20));
         mainPanel.add(teamlistText);
 
-        
-
     }
 
     // EFFECTS: sets up scroll panel for list of player/teams
@@ -208,21 +205,18 @@ public class TeamMakerGUI {
                 String name = enterTextField.getText();
                 if (createTeamBool) {
                     createTeam(new Team(name));
+
                 }
                 if (playerbool) {
                     createPlayer(new Player(name));
                 }
                 if (seePlayerBool) {
-                    seeTeam(name);
+                    listArea.setText(seeTeam(name));
                 }
                 enterTextField.setText("");
-                
-                
 
             }
         });
-
-        
 
     }
 
@@ -234,7 +228,7 @@ public class TeamMakerGUI {
                 addTeam.setVisible(true);
                 seePlayers.setVisible(true);
             }
-        }); 
+        });
 
         addTeam.addActionListener(new ActionListener() {
             @Override
@@ -261,7 +255,6 @@ public class TeamMakerGUI {
             }
         });
 
-    
     }
 
     // EFFECTS: handles create team enter button
@@ -272,8 +265,9 @@ public class TeamMakerGUI {
         enterText.setVisible(true);
         createTeamBool = false;
         enterTextField.setEditable(false);
+        addTeam.setVisible(false);
+        seePlayers.setVisible(false);
     }
-
 
     // EFFECTS: handles create player options
     private void createPlayer(Player p) {
@@ -288,7 +282,8 @@ public class TeamMakerGUI {
             public void actionPerformed(ActionEvent e) {
                 Team t = teamlist.getUndrafted();
                 t.addPlayer(p);
-                
+                addToTeam.setVisible(false);
+                undraftedButton.setVisible(false);
             }
         });
 
@@ -299,9 +294,6 @@ public class TeamMakerGUI {
                 t.addPlayer(p);
             }
         });
-
-        
-
     }
 
     // EFFECTS: handles see players enter button
@@ -312,8 +304,11 @@ public class TeamMakerGUI {
         for (Player p : plist) {
             text += p.getName() + "\n";
         }
+
+        addTeam.setVisible(false);
+        seePlayers.setVisible(false);
         return text;
-        
+
     }
 
     // EFFECTS: updates scroll list
