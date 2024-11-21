@@ -43,6 +43,8 @@ public class TeamMakerGUI {
 
     private boolean playerbool = false;
     private final JLabel playerEnterText = new JLabel("Enter a Player Name: ");
+    private final JButton addToTeam = new JButton("Draft to Team");
+    private final JButton undraftedButton = new JButton("Undrafted");
 
     // add screen
     private final JPanel addPanel = new JPanel();
@@ -99,6 +101,16 @@ public class TeamMakerGUI {
         enterButton.setBounds(760, 552, 120, 55);
         enterButton.setFont(new Font("Arial", Font.BOLD, 18));
         mainPanel.add(enterButton);
+
+        addToTeam.setBounds(375, 615, 170, 35);
+        addToTeam.setFont(new Font("Arial", Font.BOLD, 16));
+        mainPanel.add(addToTeam);
+        addToTeam.setVisible(false);
+        
+        undraftedButton.setBounds(555, 615, 170, 35);
+        undraftedButton.setFont(new Font("Arial", Font.BOLD, 16));
+        mainPanel.add(undraftedButton);
+        undraftedButton.setVisible(false);
 
     }
 
@@ -188,7 +200,7 @@ public class TeamMakerGUI {
                 }
                 if (playerbool) {
                     Player p = new Player(name);
-
+                    
 
                 }
                 enterTextField.setText("");
