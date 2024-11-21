@@ -10,6 +10,7 @@ import java.awt.event.ActionListener;
 import java.util.List;
 
 import model.TeamList;
+import model.Player;
 import model.Team;
 
 import javax.swing.*;
@@ -40,6 +41,8 @@ public class TeamMakerGUI {
     private final JLabel teamEnterText = new JLabel("Enter a Team Name: ");
     private TeamList teamlist = new TeamList();
 
+    private boolean playerbool = false;
+    private final JLabel playerEnterText = new JLabel("Enter a Player Name: ");
 
     // add screen
     private final JPanel addPanel = new JPanel();
@@ -93,11 +96,9 @@ public class TeamMakerGUI {
         addPlayer.setFont(new Font("Arial", Font.BOLD, 20));
         mainPanel.add(addPlayer);
 
-        enterButton.setBounds(760,552, 120, 55);
+        enterButton.setBounds(760, 552, 120, 55);
         enterButton.setFont(new Font("Arial", Font.BOLD, 18));
         mainPanel.add(enterButton);
-        
-
 
     }
 
@@ -113,6 +114,11 @@ public class TeamMakerGUI {
         mainPanel.add(teamEnterText);
         teamEnterText.setVisible(false);
 
+        playerEnterText.setBounds(350, 500, 500, 60);
+        playerEnterText.setFont(new Font("Arial", Font.BOLD, 18));
+        mainPanel.add(playerEnterText);
+        playerEnterText.setVisible(false);
+
         enterText.setBounds(350, 500, 200, 60);
         enterText.setFont(new Font("Arial", Font.BOLD, 18));
         mainPanel.add(enterText);
@@ -121,7 +127,6 @@ public class TeamMakerGUI {
         teamlistText.setFont(new Font("Arial", Font.BOLD, 20));
         mainPanel.add(teamlistText);
 
-        
     }
 
     // EFFECTS: sets up scroll panel for list of player/teams
@@ -145,33 +150,58 @@ public class TeamMakerGUI {
         addTeam.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                enterText.setVisible(false);
-                teamEnterText.setVisible(true);
-                teambool = true;
-                enterTextField.setEditable(true);
+                if (!playerbool) {
+                    enterText.setVisible(false);
+                    teamEnterText.setVisible(true);
+                    teambool = true;
+                    enterTextField.setEditable(true);
+                }
+
+            }
+        });
+
+        addPlayer.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                if (!teambool) {
+                    enterText.setVisible(false);
+                    playerEnterText.setVisible(true);
+                    playerbool = true;
+                    enterTextField.setEditable(true);
+                }
+
             }
         });
 
         enterButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                String name = enterTextField.getText();
                 if (teambool) {
-                    String name = enterTextField.getText();
                     Team team = new Team(name);
                     teamlist.addToList(team);
                     listArea.setText(updateTextList());
                     teamEnterText.setVisible(false);
                     enterText.setVisible(true);
+                    teambool = false;
+
+                }
+                if (playerbool) {
+                    Player p = new Player(name);
+
 
                 }
                 enterTextField.setText("");
                 enterTextField.setEditable(false);
 
-
             }
         });
 
-        
+    }
+
+    // EFFECTS: handles create player options
+    private void createPlayer() {
+
     }
 
     // EFFECTS: updates scroll list
@@ -183,8 +213,9 @@ public class TeamMakerGUI {
         }
 
         return s;
-        
+
     }
+
     public static void main(String[] args) {
         SwingUtilities.invokeLater(new Runnable() {
             @Override
