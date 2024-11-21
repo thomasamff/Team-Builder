@@ -14,16 +14,13 @@ public class TeamMakerGUI {
     private final JPanel homePanel = new JPanel();
     private final JButton mainButton = new JButton("Start Team Maker");
 
-    // add screen
-    private final JPanel addPanel = new JPanel();
-
-
     // EFFECTS: sets up the layout of all the panels
     public TeamMakerGUI() {
         panelCont.setLayout(new BorderLayout());
         panelCont.add(homePanel);
 
         setUpHomePanel();
+        setUpMainPanel();
 
 
         frame.add(panelCont);
@@ -41,9 +38,12 @@ public class TeamMakerGUI {
         mainButton.setFont(new Font("Arial", Font.BOLD, 40));
         homePanel.add(mainButton);
 
-
     }
 
+    // EFFECTS: sets up main screen
+    private void setUpMainPanel() {
+    
+    }
 
     public static void main(String[] args) {
         SwingUtilities.invokeLater(new Runnable() {
