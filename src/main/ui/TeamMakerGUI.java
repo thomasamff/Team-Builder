@@ -124,9 +124,21 @@ public class TeamMakerGUI {
 
     }
 
-    // EFFECTS: sets up team options button
+    // EFFECTS: sets up team options
     private void setUpTeamOptions() {
+        teamOptions.setBounds(350, 125, 200, 60);
+        teamOptions.setFont(new Font("Arial", Font.BOLD, 20));
+        mainPanel.add(teamOptions);
 
+        addTeam.setBounds(575, 125, 200, 30);
+        addTeam.setFont(new Font("Arial", Font.BOLD, 16));
+        mainPanel.add(addTeam);
+        addTeam.setVisible(false);
+
+        seePlayers.setBounds(575, 155, 200, 30);
+        seePlayers.setFont(new Font("Arial", Font.BOLD, 16));
+        mainPanel.add(seePlayers);
+        seePlayers.setVisible(false);
     }
 
     // EFFECTS: adds typing box on the main screen
@@ -180,7 +192,7 @@ public class TeamMakerGUI {
                 cardLayout.show(masterPanel, "2");
             }
         });
-
+        setUpteamOptionsButton();
         teamOptions.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -241,6 +253,11 @@ public class TeamMakerGUI {
 
         
 
+    }
+
+    // EFFECTS: sets up team options button
+    private void setUpteamOptionsButton() {
+        
     }
 
     // EFFECTS: handles create player options
