@@ -27,7 +27,7 @@ public class TeamMakerGUI {
 
     // main screen
     private final JPanel mainPanel = new JPanel();
-    private final JButton addTeam = new JButton("Create a Team");
+    private final JButton teamOptions = new JButton("Team Options");
     private final JButton addPlayer = new JButton("Create a Player");
     private final JTextField enterTextField = new JTextField("");
     private final JLabel enterText = new JLabel("Typing bar: ");
@@ -38,6 +38,7 @@ public class TeamMakerGUI {
             JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
 
     private boolean teambool = false;
+    private final JButton addTeam = new JButton("Create a Team");
     private final JLabel teamEnterText = new JLabel("Enter a Team Name: ");
     private TeamList teamlist = new TeamList();
 
@@ -91,9 +92,14 @@ public class TeamMakerGUI {
 
     // EFFECTS: adds buttons to main screen
     private void addMainButtons() {
-        addTeam.setBounds(350, 125, 200, 60);
-        addTeam.setFont(new Font("Arial", Font.BOLD, 20));
+        teamOptions.setBounds(350, 125, 200, 60);
+        teamOptions.setFont(new Font("Arial", Font.BOLD, 20));
+        mainPanel.add(teamOptions);
+
+        addTeam.setBounds(575, 125, 200, 30);
+        addTeam.setFont(new Font("Arial", Font.BOLD, 16));
         mainPanel.add(addTeam);
+        addTeam.setVisible(false);
 
         addPlayer.setBounds(350, 200, 200, 60);
         addPlayer.setFont(new Font("Arial", Font.BOLD, 20));
@@ -112,6 +118,8 @@ public class TeamMakerGUI {
         undraftedButton.setFont(new Font("Arial", Font.BOLD, 16));
         mainPanel.add(undraftedButton);
         undraftedButton.setVisible(false);
+
+
 
     }
 
@@ -166,6 +174,13 @@ public class TeamMakerGUI {
                 cardLayout.show(masterPanel, "2");
             }
         });
+
+        teamOptions.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                addTeam.setVisible(true);
+            }
+        }); 
 
         addTeam.addActionListener(new ActionListener() {
             @Override
