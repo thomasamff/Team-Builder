@@ -38,6 +38,7 @@ public class TeamMakerGUI {
 
         setUpHomePanel();
         setUpMainPanel();
+        setUpButtonPressed();
 
 
         frame.add(masterPanel);
@@ -66,6 +67,17 @@ public class TeamMakerGUI {
 
     // EFFECTS: adds buttons to main screen
     private void addMainButtons() {
+        addTeam.setBounds(350, 170, 200, 60);
+        addTeam.setFont(new Font("Arial", Font.BOLD, 20));
+        mainPanel.add(addTeam);
+
+        addPlayer.setBounds(350, 250, 200, 60);
+        addPlayer.setFont(new Font("Arial", Font.BOLD, 20));
+        mainPanel.add(addPlayer);
+    }
+
+    //EFFECTS: responsible for buttons pressed in program
+    private void setUpButtonPressed() {
         
     }
 
