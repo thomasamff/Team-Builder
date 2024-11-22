@@ -235,7 +235,7 @@ public class TeamMakerGUI {
         });
     }
     
-    
+
     // EFFECTS: responsible for buttons pressed in program
     private void setUpButtonPressed() {
         mainButton.addActionListener(new ActionListener() {
@@ -350,8 +350,6 @@ public class TeamMakerGUI {
     }
     // EFFECTS: handles create player options
     private void playerOptionsEnter(Player p) {
-        addToTeamButton.setVisible(true);
-        undraftedButton.setVisible(true);
         while (enterTextField.getText().equals("")) {
             enterTextField.setText("");
         }
@@ -374,6 +372,11 @@ public class TeamMakerGUI {
                 confirmationText.setText(p.getName() + " was added to " + teamName);
             }
         });
+    }
+
+    // EFFECTS: sets up player options texts
+    private void setUpPlayerOptionsText() {
+        
     }
 
     // EFFECTS: updates scroll list with team names
