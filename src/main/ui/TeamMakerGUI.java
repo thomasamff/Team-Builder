@@ -241,6 +241,7 @@ public class TeamMakerGUI {
                 seePlayersButton.setVisible(true);
             }
         });
+        teamOptionsHelper();
         addTeamButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -261,6 +262,11 @@ public class TeamMakerGUI {
                 enterText.setVisible(false);
             }
         });
+    }
+
+    // EFFECTS: setUpteamOptionsButton helper ~ to make shorter
+    private void teamOptionsHelper() {
+        
     }
 
     // EFFECTS: sets up enter button
