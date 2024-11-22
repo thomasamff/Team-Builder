@@ -193,6 +193,7 @@ public class TeamMakerGUI {
                 playerBool = true;
                 enterText.setVisible(false);
                 playerEnterText.setVisible(true);
+                enterTextField.setEditable(true);
             }
         });
         setUpEnterButton();
@@ -246,11 +247,13 @@ public class TeamMakerGUI {
                         setEditableOff();
                     }
                     if (playerBool) {
-                        createPlayer(new Player(text));
-                        }
+                        addToTeamButton.setVisible(true);
+                        undraftedButton.setVisible(true);
+                        playerOptions(new Player(text));
+
+                    }
                 }
 
-                
                 enterTextField.setText("");
             }
         });
@@ -263,7 +266,6 @@ public class TeamMakerGUI {
 
     }
 
-
     // EFFECTS: handles see players enter button
     private String seeTeam(String s) {
         String text = updatePlayerList(teamlist.teamStringToTeam(s));
@@ -272,37 +274,28 @@ public class TeamMakerGUI {
     }
 
     // EFFECTS: handles create player options
-    private void createPlayer(Player p) {
-        String teamName = enterTextField.getText();
-        addToTeamButton.setVisible(true);
-        undraftedButton.setVisible(true);
-        playerEnterText.setVisible(false);
-        playerOptionText.setVisible(true);
-        playerBool = false;
+    private void playerOptions(Player p) {
+        while (enterTextField.getText().equals("")) {
+            enterTextField.setText("");
+        }
+        
         undraftedButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                Team t = teamlist.getUndrafted();
-                t.addPlayer(p);
-                addToTeamButton.setVisible(false);
-                undraftedButton.setVisible(false);
-                playerOptionText.setVisible(false);
-                enterText.setVisible(true);
-                enterTextField.setEditable(false);
-
+                teamlist.getUndrafted().addPlayer(p);
+                setEditableOff();
             }
         });
 
         addToTeamButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                Team t = teamlist.teamStringToTeam(teamName);
-                t.addPlayer(p);
+                String teamName = enterTextField.getText();
+                teamlist.teamStringToTeam(teamName).addPlayer(p);
+                setEditableOff();
             }
         });
     }
-
-    
 
     // EFFECTS: updates scroll list with team names
     private String updateTeamList() {
@@ -317,7 +310,7 @@ public class TeamMakerGUI {
     // EFFECTS: updates scroll list with player names of given team
     private String updatePlayerList(Team t) {
         String s = "";
-        
+
         for (Player p : t.getRosterList()) {
             s += p.getName() + "\n";
         }
