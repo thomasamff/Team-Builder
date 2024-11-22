@@ -10,6 +10,8 @@ import java.util.List;
 import model.TeamList;
 import persistence.JsonReader;
 import persistence.JsonWriter;
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import model.Player;
 import model.Team;
 
@@ -118,7 +120,7 @@ public class TeamMakerGUI {
         undraftedButton.setFont(new Font("Arial", Font.BOLD, 16));
         mainPanel.add(undraftedButton);
         undraftedButton.setVisible(false);
-        
+
         showTeamsButton.setBounds(350, 275, 200, 60);
         showTeamsButton.setFont(new Font("Arial", Font.BOLD, 20));
         mainPanel.add(showTeamsButton);
@@ -182,7 +184,6 @@ public class TeamMakerGUI {
         confirmationText.setBounds(350, 600, 400, 60);
         confirmationText.setFont(new Font("Arial", Font.BOLD, 16));
         mainPanel.add(confirmationText);
-
 
     }
 
@@ -334,9 +335,36 @@ public class TeamMakerGUI {
 
     // EFFECTS: sets up save and load state buttons
     private void setUpStateButton() {
-        
-    }
+        save.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                try {
+                    jsonWriter.open();
+                    jsonWriter.tlWrite(teamlist);
+                    jsonWriter.close();
+                    confirmationText.setText("Saved current state");
+                } catch (FileNotFoundException n) {
+                    confirmationText.setText("Unable to save file");
+                }
 
+            }
+        });
+
+        load.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                try {
+                    teamlist = jsonReader.read();
+                    showTeamsButton.doClick();
+                    confirmationText.setText("Loaded saved state");
+                } catch (IOException n) {
+                    confirmationText.setText("Unable to load file");
+                }
+
+            }
+        });
+
+    }
 
     // EFFECTS: updates scroll list with team names
     private String updateTeamList() {
