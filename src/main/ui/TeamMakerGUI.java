@@ -1,15 +1,15 @@
 package ui;
 
-import java.awt.BorderLayout;
 import java.awt.CardLayout;
 import java.awt.Color;
 import java.awt.Font;
-import java.awt.Graphics;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.List;
 
 import model.TeamList;
+import persistence.JsonReader;
+import persistence.JsonWriter;
 import model.Player;
 import model.Team;
 
@@ -50,11 +50,13 @@ public class TeamMakerGUI {
     private final JLabel confirmationText = new JLabel("");
     private final JButton addToTeamButton = new JButton("Draft to Team");
     private final JButton undraftedButton = new JButton("Undrafted");
-
     private final JButton showTeamsButton = new JButton("Show Teams");
 
-    // add screen
-    private final JPanel addPanel = new JPanel();
+    // Json fields
+    private JsonWriter jsonWriter = new JsonWriter("./data/teamMakerGUI.json");
+    private JsonReader jsonReader = new JsonReader("./data/teamMakerGUI.json");
+    private JButton save = new JButton("Save State");
+    private JButton load = new JButton("Load State");
 
     // EFFECTS: sets up the layout of all the panels
     public TeamMakerGUI() {
@@ -120,6 +122,14 @@ public class TeamMakerGUI {
         showTeamsButton.setBounds(350, 275, 200, 60);
         showTeamsButton.setFont(new Font("Arial", Font.BOLD, 20));
         mainPanel.add(showTeamsButton);
+
+        save.setBounds(350, 350, 200, 60);
+        save.setFont(new Font("Arial", Font.BOLD, 20));
+        mainPanel.add(save);
+
+        load.setBounds(350, 425, 200, 60);
+        load.setFont(new Font("Arial", Font.BOLD, 20));
+        mainPanel.add(load);
     }
 
     // EFFECTS: sets up team options
@@ -206,6 +216,7 @@ public class TeamMakerGUI {
                 enterTextField.setEditable(true);
             }
         });
+
         setUpEnterButton();
 
         showTeamsButton.addActionListener(new ActionListener() {
