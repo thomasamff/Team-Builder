@@ -126,6 +126,7 @@ public class TeamMakerGUI {
         mainPanel.add(confirmationText);
 
     }
+    
     // EFFECTS: sets up text field
     private void setUpTextField() {
         enterTextField.setBounds(350, 550, 400, 60);
@@ -137,6 +138,7 @@ public class TeamMakerGUI {
         enterText.setFont(new Font("Arial", Font.BOLD, 18));
         mainPanel.add(enterText);
     }
+    
     // EFFECTS: sets up scroll panel for list of player/teams
     private void setUpListScroll() {
         listArea.setText(teamlist.getTeamNameString(0));
@@ -169,6 +171,7 @@ public class TeamMakerGUI {
         load.setFont(new Font("Arial", Font.BOLD, 20));
         mainPanel.add(load);
     }
+    
     // EFFECTS: sets up player related buttons
     private void setUpPlayerButtons() {
         addPlayer.setBounds(350, 200, 200, 60);
@@ -185,6 +188,7 @@ public class TeamMakerGUI {
         mainPanel.add(undraftedButton);
         undraftedButton.setVisible(false);
     }
+    
     // EFFECTS: sets up team options
     private void setUpTeamOptionsButton() {
         teamOptions.setBounds(350, 125, 200, 60);
@@ -201,6 +205,7 @@ public class TeamMakerGUI {
         mainPanel.add(seePlayersButton);
         seePlayersButton.setVisible(false);
     }
+    
     // EFFECTS: sets up save state button
     private void setUpSaveButton() {
         save.addActionListener(new ActionListener() {
@@ -218,6 +223,7 @@ public class TeamMakerGUI {
             }
         });
     }
+    
     // EFFECTS: sets up load state button
     private void setUpLoadButton() {
         load.addActionListener(new ActionListener() {
@@ -274,6 +280,7 @@ public class TeamMakerGUI {
             }
         });
     }
+    
     // EFFECTS: sets up team options button
     private void setUpteamOptionsButton() {
         teamOptions.addActionListener(new ActionListener() {
@@ -286,6 +293,7 @@ public class TeamMakerGUI {
         });
         teamOptionsHelper();
     }
+    
     // EFFECTS: setUpteamOptionsButton helper ~ to make shorter
     private void teamOptionsHelper() {
         addTeamButton.addActionListener(new ActionListener() {
@@ -342,14 +350,17 @@ public class TeamMakerGUI {
         listArea.setText(updateTeamList());
 
     }
+    
     // EFFECTS: handles see players enter button
     private String seeTeamEnter(String s) {
         String text = updatePlayerList(teamlist.teamStringToTeam(s));
         return text;
 
     }
+    
     // EFFECTS: handles create player options
     private void playerOptionsEnter(Player p) {
+        setUpPlayerOptionsText();
         while (enterTextField.getText().equals("")) {
             enterTextField.setText("");
         }
@@ -376,7 +387,10 @@ public class TeamMakerGUI {
 
     // EFFECTS: sets up player options texts
     private void setUpPlayerOptionsText() {
-        
+        addToTeamButton.setVisible(true);
+        undraftedButton.setVisible(true);
+        playerEnterText.setVisible(false);
+        playerOptionText.setVisible(true);
     }
 
     // EFFECTS: updates scroll list with team names
