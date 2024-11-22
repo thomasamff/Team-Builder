@@ -219,7 +219,12 @@ public class TeamMakerGUI {
         });
 
         setUpEnterButton();
+        setUpShowTeamsButton();
+        setUpStateButton();
+    }
 
+    // EFFECTS: sets up show teams button
+    private void setUpShowTeamsButton() {
         showTeamsButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -227,13 +232,6 @@ public class TeamMakerGUI {
                 listArea.setText(updateTeamList());
             }
         });
-
-        setUpStateButton();
-    }
-
-    // EFFECTS: sets up show teams button
-    private void setUpShowTeamsButton() {
-        
     }
 
     // EFFECTS: sets up team options button
@@ -292,13 +290,9 @@ public class TeamMakerGUI {
                         confirmationText.setText("Showing " + text + " roster list");
                     }
                     if (playerBool) {
-                        addToTeamButton.setVisible(true);
-                        undraftedButton.setVisible(true);
                         playerOptions(new Player(text));
-
                     }
                 }
-
                 enterTextField.setText("");
             }
         });
@@ -320,6 +314,8 @@ public class TeamMakerGUI {
 
     // EFFECTS: handles create player options
     private void playerOptions(Player p) {
+        addToTeamButton.setVisible(true);
+        undraftedButton.setVisible(true);
         while (enterTextField.getText().equals("")) {
             enterTextField.setText("");
         }
@@ -360,7 +356,6 @@ public class TeamMakerGUI {
 
             }
         });
-
         load.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -375,6 +370,16 @@ public class TeamMakerGUI {
             }
         });
 
+    }
+
+    // EFFECTS: sets up save state button
+    private void setUpSaveButton() {
+
+    }
+
+    // EFFECTS: sets up load state button
+    private void setUpLoadButton() {
+        
     }
 
     // EFFECTS: updates scroll list with team names
