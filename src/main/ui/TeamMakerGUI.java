@@ -158,6 +158,10 @@ public class TeamMakerGUI {
         mainPanel.add(enterTextField);
         enterTextField.setEditable(false);
 
+        enterText.setBounds(350, 500, 200, 60);
+        enterText.setFont(new Font("Arial", Font.BOLD, 18));
+        mainPanel.add(enterText);
+
         teamEnterText.setBounds(350, 500, 500, 60);
         teamEnterText.setFont(new Font("Arial", Font.BOLD, 18));
         mainPanel.add(teamEnterText);
@@ -173,10 +177,6 @@ public class TeamMakerGUI {
         mainPanel.add(playerOptionText);
         playerOptionText.setVisible(false);
 
-        enterText.setBounds(350, 500, 200, 60);
-        enterText.setFont(new Font("Arial", Font.BOLD, 18));
-        mainPanel.add(enterText);
-
         teamlistText.setBounds(50, 50, 250, 60);
         teamlistText.setFont(new Font("Arial", Font.BOLD, 20));
         mainPanel.add(teamlistText);
@@ -185,6 +185,12 @@ public class TeamMakerGUI {
         confirmationText.setFont(new Font("Arial", Font.BOLD, 16));
         mainPanel.add(confirmationText);
 
+    }
+
+
+    // EFFECTS: sets up text field 
+    private void setUpTextField() {
+        
     }
 
     // EFFECTS: sets up scroll panel for list of player/teams
@@ -220,7 +226,8 @@ public class TeamMakerGUI {
 
         setUpEnterButton();
         setUpShowTeamsButton();
-        setUpStateButton();
+        setUpSaveButton();
+        setUpLoadButton();
     }
 
     // EFFECTS: sets up show teams button
@@ -340,8 +347,9 @@ public class TeamMakerGUI {
         });
     }
 
-    // EFFECTS: sets up save and load state buttons
-    private void setUpStateButton() {
+
+    // EFFECTS: sets up save state button
+    private void setUpSaveButton() {
         save.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -356,6 +364,10 @@ public class TeamMakerGUI {
 
             }
         });
+    }
+
+    // EFFECTS: sets up load state button
+    private void setUpLoadButton() {
         load.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -369,17 +381,6 @@ public class TeamMakerGUI {
 
             }
         });
-
-    }
-
-    // EFFECTS: sets up save state button
-    private void setUpSaveButton() {
-
-    }
-
-    // EFFECTS: sets up load state button
-    private void setUpLoadButton() {
-        
     }
 
     // EFFECTS: updates scroll list with team names
