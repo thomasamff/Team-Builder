@@ -266,19 +266,7 @@ public class TeamMakerGUI {
 
     // EFFECTS: handles see players enter button
     private String seeTeam(String s) {
-        String text = "";
-        Team t = teamlist.teamStringToTeam(s);
-        List<Player> plist = t.getRosterList();
-        for (Player p : plist) {
-            text += p.getName() + "\n";
-        }
-
-        addTeamButton.setVisible(false);
-        seePlayersButton.setVisible(false);
-        enterText.setVisible(true);
-        enterTextField.setEditable(false);
-        teamEnterText.setVisible(false);
-        seePlayerBool = false;
+        String text = updatePlayerList(teamlist.teamStringToTeam(s));
         return text;
 
     }
@@ -327,8 +315,13 @@ public class TeamMakerGUI {
     }
 
     // EFFECTS: updates scroll list with player names of given team
-    private String updatePlayerList() {
+    private String updatePlayerList(Team t) {
+        String s = "";
         
+        for (Player p : t.getRosterList()) {
+            s += p.getName() + "\n";
+        }
+        return s;
     }
 
     // EFFECTS: turns all editable buttons/text invisible
