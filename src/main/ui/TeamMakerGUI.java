@@ -229,20 +229,22 @@ public class TeamMakerGUI {
         teamOptions.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                setEditableOff();
                 addTeamButton.setVisible(true);
                 seePlayersButton.setVisible(true);
+                
+
             }
         });
 
         addTeamButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                if (!(playerBool && seePlayerBool)) {
-                    createTeamBool = true;
-                    enterText.setVisible(false);
-                    teamEnterText.setVisible(true);
-                    enterTextField.setEditable(true);
-                }
+                setEditableOff();
+                addTeamButton.setVisible(true);
+                seePlayersButton.setVisible(true);
+
+
 
             }
         });
@@ -258,6 +260,12 @@ public class TeamMakerGUI {
             }
         });
     }
+
+    // EFFECTS: Team Options button pressed
+    private void teamOptionsButtonPressed() {
+        
+    }
+
 
     // EFFECTS: handles create team enter button
     private void createTeam(Team t) {
@@ -344,6 +352,8 @@ public class TeamMakerGUI {
         playerOptionText.setVisible(false);
         addToTeamButton.setVisible(false);
         undraftedButton.setVisible(false);
+        enterTextField.setText("");
+        enterTextField.setEditable(false);
         createTeamBool = false;
         seePlayerBool = false;
         playerBool = false;
