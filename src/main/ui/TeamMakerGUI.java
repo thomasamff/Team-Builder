@@ -231,6 +231,11 @@ public class TeamMakerGUI {
         setUpStateButton();
     }
 
+    // EFFECTS: sets up show teams button
+    private void setUpShowTeamsButton() {
+        
+    }
+
     // EFFECTS: sets up team options button
     private void setUpteamOptionsButton() {
         teamOptions.addActionListener(new ActionListener() {
@@ -242,6 +247,10 @@ public class TeamMakerGUI {
             }
         });
         teamOptionsHelper();
+    }
+
+    // EFFECTS: setUpteamOptionsButton helper ~ to make shorter
+    private void teamOptionsHelper() {
         addTeamButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -264,10 +273,6 @@ public class TeamMakerGUI {
         });
     }
 
-    // EFFECTS: setUpteamOptionsButton helper ~ to make shorter
-    private void teamOptionsHelper() {
-        
-    }
 
     // EFFECTS: sets up enter button
     private void setUpEnterButton() {
