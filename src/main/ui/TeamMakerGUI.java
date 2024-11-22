@@ -27,12 +27,12 @@ public class TeamMakerGUI {
 
     // main screen
     private final JPanel mainPanel = new JPanel();
-    private final JButton teamOptions = new JButton("Team Options");        //default
-    private final JButton addPlayer = new JButton("Create a Player");       //default
-    private final JTextField enterTextField = new JTextField("");           //default ~ setEdible(false)
-    private final JLabel enterText = new JLabel("Typing bar: ");            //default
-    private final JLabel teamlistText = new JLabel("List of created Teams");//default
-    private final JButton enterButton = new JButton("ENTER");               //default
+    private final JButton teamOptions = new JButton("Team Options"); // default
+    private final JButton addPlayer = new JButton("Create a Player"); // default
+    private final JTextField enterTextField = new JTextField(""); // default ~ setEdible(false)
+    private final JLabel enterText = new JLabel("Typing bar: "); // default
+    private final JLabel teamlistText = new JLabel("List of created Teams");// default
+    private final JButton enterButton = new JButton("ENTER"); // default
     private final JTextArea listArea = new JTextArea(20, 1);
     private final JScrollPane listScroll = new JScrollPane(listArea, JScrollPane.VERTICAL_SCROLLBAR_ALWAYS,
             JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
@@ -95,7 +95,6 @@ public class TeamMakerGUI {
 
     // EFFECTS: adds buttons to main screen
     private void addMainButtons() {
-
         setUpTeamOptions();
 
         addPlayer.setBounds(350, 200, 200, 60);
@@ -184,6 +183,7 @@ public class TeamMakerGUI {
                 cardLayout.show(masterPanel, "2");
             }
         });
+
         setUpteamOptionsButton();
 
         addPlayer.addActionListener(new ActionListener() {
@@ -196,27 +196,6 @@ public class TeamMakerGUI {
             }
         });
         setUpEnterButton();
-    }
-
-    // EFFECTS: sets up enter button
-    private void setUpEnterButton() {
-        enterButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                String name = enterTextField.getText();
-                if (createTeamBool) {
-                    createTeam(new Team(name));
-
-                }
-                if (playerBool) {
-                    createPlayer(new Player(name));
-                }
-                if (seePlayerBool) {
-                    listArea.setText(seeTeam(name));
-                }
-                enterTextField.setText("");
-            }
-        });
     }
 
     // EFFECTS: sets up team options button
@@ -251,19 +230,36 @@ public class TeamMakerGUI {
         });
     }
 
+    // EFFECTS: sets up enter button
+    private void setUpEnterButton() {
+        enterButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                String text = enterTextField.getText();
+                if (!text.equals("")) {
+                    if (createTeamBool) {
+                        createTeam(new Team(text));
+                        setEditableOff();
+                    }
+                    if (seePlayerBool) {
+                        listArea.setText(seeTeam(text));
+                        setEditableOff();
+                    }
+                    if (playerBool) {
+                        createPlayer(new Player(text));
+                        }
+                }
 
+                
+                enterTextField.setText("");
+            }
+        });
+    }
 
     // EFFECTS: handles create team enter button
     private void createTeam(Team t) {
         teamlist.addToList(t);
         listArea.setText(updateTeamList());
-        teamEnterText.setVisible(false);
-        enterText.setVisible(true);
-        createTeamBool = false;
-
-        enterTextField.setEditable(false);
-        addTeamButton.setVisible(false);
-        seePlayersButton.setVisible(false);
 
     }
 
@@ -345,8 +341,6 @@ public class TeamMakerGUI {
         seePlayerBool = false;
         playerBool = false;
     }
-
-
 
     public static void main(String[] args) {
         SwingUtilities.invokeLater(new Runnable() {
