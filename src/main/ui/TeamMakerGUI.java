@@ -51,7 +51,7 @@ public class TeamMakerGUI {
     private final JButton addToTeamButton = new JButton("Draft to Team");
     private final JButton undraftedButton = new JButton("Undrafted");
 
-    private final JButton showTeams = new JButton("Show Teams");
+    private final JButton showTeamsButton = new JButton("Show Teams");
 
     // add screen
     private final JPanel addPanel = new JPanel();
@@ -117,9 +117,9 @@ public class TeamMakerGUI {
         mainPanel.add(undraftedButton);
         undraftedButton.setVisible(false);
         
-        showTeams.setBounds(350, 275, 200, 60);
-        showTeams.setFont(new Font("Arial", Font.BOLD, 20));
-        mainPanel.add(showTeams);
+        showTeamsButton.setBounds(350, 275, 200, 60);
+        showTeamsButton.setFont(new Font("Arial", Font.BOLD, 20));
+        mainPanel.add(showTeamsButton);
     }
 
     // EFFECTS: sets up team options
@@ -207,6 +207,14 @@ public class TeamMakerGUI {
             }
         });
         setUpEnterButton();
+
+        showTeamsButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                setEditableOff();
+                listArea.setText(updateTeamList());
+            }
+        });
     }
 
     // EFFECTS: sets up team options button
