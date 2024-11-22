@@ -47,7 +47,7 @@ public class TeamMakerGUI {
     private boolean playerBool = false;
     private final JLabel playerEnterText = new JLabel("Enter a Player Name: ");
     private final JLabel playerOptionText = new JLabel("Enter Team name to add to or click Undrafted ");
-    private final JLabel confirmationText = new JLabel(" was added to ");
+    private final JLabel confirmationText = new JLabel("");
     private final JButton addToTeamButton = new JButton("Draft to Team");
     private final JButton undraftedButton = new JButton("Undrafted");
 
@@ -164,6 +164,11 @@ public class TeamMakerGUI {
         teamlistText.setFont(new Font("Arial", Font.BOLD, 20));
         mainPanel.add(teamlistText);
 
+        confirmationText.setBounds(350, 600, 400, 60);
+        confirmationText.setFont(new Font("Arial", Font.BOLD, 16));
+        mainPanel.add(confirmationText);
+
+
     }
 
     // EFFECTS: sets up scroll panel for list of player/teams
@@ -241,10 +246,12 @@ public class TeamMakerGUI {
                     if (createTeamBool) {
                         createTeam(new Team(text));
                         setEditableOff();
+                        confirmationText.setText(text + " was added");
                     }
                     if (seePlayerBool) {
                         listArea.setText(seeTeam(text));
                         setEditableOff();
+                        confirmationText.setText("Showing " + text + " roster list");
                     }
                     if (playerBool) {
                         addToTeamButton.setVisible(true);
@@ -278,12 +285,13 @@ public class TeamMakerGUI {
         while (enterTextField.getText().equals("")) {
             enterTextField.setText("");
         }
-        
+
         undraftedButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 teamlist.getUndrafted().addPlayer(p);
                 setEditableOff();
+                confirmationText.setText(p.getName() + " was added to Undrafted");
             }
         });
 
@@ -293,6 +301,7 @@ public class TeamMakerGUI {
                 String teamName = enterTextField.getText();
                 teamlist.teamStringToTeam(teamName).addPlayer(p);
                 setEditableOff();
+                confirmationText.setText(p.getName() + " was added to " + teamName);
             }
         });
     }
@@ -329,6 +338,7 @@ public class TeamMakerGUI {
         undraftedButton.setVisible(false);
         enterTextField.setText("");
         enterTextField.setEditable(false);
+        confirmationText.setText("");
         createTeamBool = false;
         seePlayerBool = false;
         playerBool = false;
