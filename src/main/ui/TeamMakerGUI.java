@@ -101,7 +101,7 @@ public class TeamMakerGUI {
 
     // EFFECTS: adds buttons to main screen
     private void addMainButtons() {
-        setUpTeamOptions();
+        setUpTeamOptionsButton();
 
         addPlayer.setBounds(350, 200, 200, 60);
         addPlayer.setFont(new Font("Arial", Font.BOLD, 20));
@@ -134,8 +134,13 @@ public class TeamMakerGUI {
         mainPanel.add(load);
     }
 
+    // EFFECTS: sets up player related buttons
+    private void setUpPlayerButtons() {
+        
+    }
+
     // EFFECTS: sets up team options
-    private void setUpTeamOptions() {
+    private void setUpTeamOptionsButton() {
         teamOptions.setBounds(350, 125, 200, 60);
         teamOptions.setFont(new Font("Arial", Font.BOLD, 20));
         mainPanel.add(teamOptions);
