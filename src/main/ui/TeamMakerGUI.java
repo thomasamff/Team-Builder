@@ -3,13 +3,18 @@ package ui;
 import java.awt.CardLayout;
 import java.awt.Color;
 import java.awt.Font;
+import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.List;
 
+import java.io.File;
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
 import model.TeamList;
 import persistence.JsonReader;
 import persistence.JsonWriter;
+
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import model.Player;
@@ -86,7 +91,17 @@ public class TeamMakerGUI {
         mainButton.setBounds(175, 250, 620, 160);
         mainButton.setFont(new Font("Arial", Font.BOLD, 40));
         homePanel.add(mainButton);
-
+        try {
+            BufferedImage bufferedStickPic = ImageIO.read(new File("./images/stickFigure.jpg"));
+            Image imageStickPic = bufferedStickPic.getScaledInstance(300, 300, Image.SCALE_DEFAULT);
+            
+            JLabel stickLabel = new JLabel();
+            stickLabel.setIcon(new ImageIcon(imageStickPic));
+            stickLabel.setBounds(720, 300, 400, 400);
+            homePanel.add(stickLabel);
+        } catch (IOException e) {
+            System.out.println("IOException caught");
+        }
     }
 
     // EFFECTS: sets up main screen
