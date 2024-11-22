@@ -189,15 +189,10 @@ public class TeamMakerGUI {
         addPlayer.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                if (!(createTeamBool && seePlayerBool)) {
-                    seePlayersButton.setVisible(false);
-                    addTeamButton.setVisible(false);
-                    enterText.setVisible(false);
-                    playerEnterText.setVisible(true);
-                    playerBool = true;
-                    enterTextField.setEditable(true);
-                }
-
+                setEditableOff();
+                playerBool = true;
+                enterText.setVisible(false);
+                playerEnterText.setVisible(true);
             }
         });
         setUpEnterButton();
@@ -232,39 +227,30 @@ public class TeamMakerGUI {
                 setEditableOff();
                 addTeamButton.setVisible(true);
                 seePlayersButton.setVisible(true);
-                
-
             }
         });
-
         addTeamButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                setEditableOff();
-                addTeamButton.setVisible(true);
-                seePlayersButton.setVisible(true);
-
-
-
+                teamOptions.doClick();
+                createTeamBool = true;
+                teamEnterText.setVisible(true);
+                enterTextField.setEditable(true);
+                enterText.setVisible(false);
             }
         });
         seePlayersButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                if (!(playerBool && createTeamBool)) {
-                    seePlayerBool = true;
-                    enterText.setVisible(false);
-                    teamEnterText.setVisible(true);
-                    enterTextField.setEditable(true);
-                }
+                teamOptions.doClick();
+                seePlayerBool = true;
+                teamEnterText.setVisible(true);
+                enterTextField.setEditable(true);
+                enterText.setVisible(false);
             }
         });
     }
 
-    // EFFECTS: Team Options button pressed
-    private void teamOptionsButtonPressed() {
-        
-    }
 
 
     // EFFECTS: handles create team enter button
@@ -345,6 +331,7 @@ public class TeamMakerGUI {
 
     // EFFECTS: turns all editable buttons/text invisible
     private void setEditableOff() {
+        enterText.setVisible(true);
         addTeamButton.setVisible(false);
         seePlayersButton.setVisible(false);
         teamEnterText.setVisible(false);
