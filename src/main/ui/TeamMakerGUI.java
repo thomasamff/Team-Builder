@@ -94,70 +94,13 @@ public class TeamMakerGUI {
         mainPanel.setLayout(null);
         mainPanel.setBackground(new Color(204, 153, 255));
         addMainButtons();
-        addText();
+        addTextToMain();
         setUpListScroll();
 
     }
-
-    // EFFECTS: adds buttons to main screen
-    private void addMainButtons() {
-        setUpTeamOptionsButton();
-
-        addPlayer.setBounds(350, 200, 200, 60);
-        addPlayer.setFont(new Font("Arial", Font.BOLD, 20));
-        mainPanel.add(addPlayer);
-
-        enterButton.setBounds(760, 552, 120, 55);
-        enterButton.setFont(new Font("Arial", Font.BOLD, 18));
-        mainPanel.add(enterButton);
-
-        addToTeamButton.setBounds(375, 615, 170, 35);
-        addToTeamButton.setFont(new Font("Arial", Font.BOLD, 16));
-        mainPanel.add(addToTeamButton);
-        addToTeamButton.setVisible(false);
-
-        undraftedButton.setBounds(555, 615, 170, 35);
-        undraftedButton.setFont(new Font("Arial", Font.BOLD, 16));
-        mainPanel.add(undraftedButton);
-        undraftedButton.setVisible(false);
-
-        showTeamsButton.setBounds(350, 275, 200, 60);
-        showTeamsButton.setFont(new Font("Arial", Font.BOLD, 20));
-        mainPanel.add(showTeamsButton);
-
-        save.setBounds(350, 350, 200, 60);
-        save.setFont(new Font("Arial", Font.BOLD, 20));
-        mainPanel.add(save);
-
-        load.setBounds(350, 425, 200, 60);
-        load.setFont(new Font("Arial", Font.BOLD, 20));
-        mainPanel.add(load);
-    }
-
-    // EFFECTS: sets up player related buttons
-    private void setUpPlayerButtons() {
-        
-    }
-
-    // EFFECTS: sets up team options
-    private void setUpTeamOptionsButton() {
-        teamOptions.setBounds(350, 125, 200, 60);
-        teamOptions.setFont(new Font("Arial", Font.BOLD, 20));
-        mainPanel.add(teamOptions);
-
-        addTeamButton.setBounds(575, 125, 200, 30);
-        addTeamButton.setFont(new Font("Arial", Font.BOLD, 16));
-        mainPanel.add(addTeamButton);
-        addTeamButton.setVisible(false);
-
-        seePlayersButton.setBounds(575, 155, 200, 30);
-        seePlayersButton.setFont(new Font("Arial", Font.BOLD, 16));
-        mainPanel.add(seePlayersButton);
-        seePlayersButton.setVisible(false);
-    }
-
-    // EFFECTS: adds typing box on the main screen
-    private void addText() {
+    
+    // EFFECTS: adds text on the main screen
+    private void addTextToMain() {
         setUpTextField();
         teamEnterText.setBounds(350, 500, 500, 60);
         teamEnterText.setFont(new Font("Arial", Font.BOLD, 18));
@@ -183,9 +126,7 @@ public class TeamMakerGUI {
         mainPanel.add(confirmationText);
 
     }
-
-
-    // EFFECTS: sets up text field 
+    // EFFECTS: sets up text field
     private void setUpTextField() {
         enterTextField.setBounds(350, 550, 400, 60);
         enterTextField.setFont(new Font("Arial", Font.BOLD, 18));
@@ -196,7 +137,6 @@ public class TeamMakerGUI {
         enterText.setFont(new Font("Arial", Font.BOLD, 18));
         mainPanel.add(enterText);
     }
-
     // EFFECTS: sets up scroll panel for list of player/teams
     private void setUpListScroll() {
         listArea.setText(teamlist.getTeamNameString(0));
@@ -206,6 +146,96 @@ public class TeamMakerGUI {
         mainPanel.add(listScroll);
     }
 
+    
+    // EFFECTS: adds buttons to main screen
+    private void addMainButtons() {
+        setUpTeamOptionsButton();
+
+        setUpPlayerButtons();
+
+        enterButton.setBounds(760, 552, 120, 55);
+        enterButton.setFont(new Font("Arial", Font.BOLD, 18));
+        mainPanel.add(enterButton);
+
+        showTeamsButton.setBounds(350, 275, 200, 60);
+        showTeamsButton.setFont(new Font("Arial", Font.BOLD, 20));
+        mainPanel.add(showTeamsButton);
+
+        save.setBounds(350, 350, 200, 60);
+        save.setFont(new Font("Arial", Font.BOLD, 20));
+        mainPanel.add(save);
+
+        load.setBounds(350, 425, 200, 60);
+        load.setFont(new Font("Arial", Font.BOLD, 20));
+        mainPanel.add(load);
+    }
+    // EFFECTS: sets up player related buttons
+    private void setUpPlayerButtons() {
+        addPlayer.setBounds(350, 200, 200, 60);
+        addPlayer.setFont(new Font("Arial", Font.BOLD, 20));
+        mainPanel.add(addPlayer);
+
+        addToTeamButton.setBounds(375, 615, 170, 35);
+        addToTeamButton.setFont(new Font("Arial", Font.BOLD, 16));
+        mainPanel.add(addToTeamButton);
+        addToTeamButton.setVisible(false);
+
+        undraftedButton.setBounds(555, 615, 170, 35);
+        undraftedButton.setFont(new Font("Arial", Font.BOLD, 16));
+        mainPanel.add(undraftedButton);
+        undraftedButton.setVisible(false);
+    }
+    // EFFECTS: sets up team options
+    private void setUpTeamOptionsButton() {
+        teamOptions.setBounds(350, 125, 200, 60);
+        teamOptions.setFont(new Font("Arial", Font.BOLD, 20));
+        mainPanel.add(teamOptions);
+
+        addTeamButton.setBounds(575, 125, 200, 30);
+        addTeamButton.setFont(new Font("Arial", Font.BOLD, 16));
+        mainPanel.add(addTeamButton);
+        addTeamButton.setVisible(false);
+
+        seePlayersButton.setBounds(575, 155, 200, 30);
+        seePlayersButton.setFont(new Font("Arial", Font.BOLD, 16));
+        mainPanel.add(seePlayersButton);
+        seePlayersButton.setVisible(false);
+    }
+    // EFFECTS: sets up save state button
+    private void setUpSaveButton() {
+        save.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                try {
+                    jsonWriter.open();
+                    jsonWriter.tlWrite(teamlist);
+                    jsonWriter.close();
+                    confirmationText.setText("Saved current state");
+                } catch (FileNotFoundException n) {
+                    confirmationText.setText("Unable to save file");
+                }
+
+            }
+        });
+    }
+    // EFFECTS: sets up load state button
+    private void setUpLoadButton() {
+        load.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                try {
+                    teamlist = jsonReader.read();
+                    showTeamsButton.doClick();
+                    confirmationText.setText("Loaded saved state");
+                } catch (IOException n) {
+                    confirmationText.setText("Unable to load file");
+                }
+
+            }
+        });
+    }
+    
+    
     // EFFECTS: responsible for buttons pressed in program
     private void setUpButtonPressed() {
         mainButton.addActionListener(new ActionListener() {
@@ -233,7 +263,7 @@ public class TeamMakerGUI {
         setUpSaveButton();
         setUpLoadButton();
     }
-
+    
     // EFFECTS: sets up show teams button
     private void setUpShowTeamsButton() {
         showTeamsButton.addActionListener(new ActionListener() {
@@ -244,7 +274,6 @@ public class TeamMakerGUI {
             }
         });
     }
-
     // EFFECTS: sets up team options button
     private void setUpteamOptionsButton() {
         teamOptions.addActionListener(new ActionListener() {
@@ -257,7 +286,6 @@ public class TeamMakerGUI {
         });
         teamOptionsHelper();
     }
-
     // EFFECTS: setUpteamOptionsButton helper ~ to make shorter
     private void teamOptionsHelper() {
         addTeamButton.addActionListener(new ActionListener() {
@@ -282,7 +310,6 @@ public class TeamMakerGUI {
         });
     }
 
-
     // EFFECTS: sets up enter button
     private void setUpEnterButton() {
         enterButton.addActionListener(new ActionListener() {
@@ -291,17 +318,17 @@ public class TeamMakerGUI {
                 String text = enterTextField.getText();
                 if (!text.equals("")) {
                     if (createTeamBool) {
-                        createTeam(new Team(text));
+                        createTeamEnter(new Team(text));
                         setEditableOff();
                         confirmationText.setText(text + " was added");
                     }
                     if (seePlayerBool) {
-                        listArea.setText(seeTeam(text));
+                        listArea.setText(seeTeamEnter(text));
                         setEditableOff();
                         confirmationText.setText("Showing " + text + " roster list");
                     }
                     if (playerBool) {
-                        playerOptions(new Player(text));
+                        playerOptionsEnter(new Player(text));
                     }
                 }
                 enterTextField.setText("");
@@ -310,21 +337,19 @@ public class TeamMakerGUI {
     }
 
     // EFFECTS: handles create team enter button
-    private void createTeam(Team t) {
+    private void createTeamEnter(Team t) {
         teamlist.addToList(t);
         listArea.setText(updateTeamList());
 
     }
-
     // EFFECTS: handles see players enter button
-    private String seeTeam(String s) {
+    private String seeTeamEnter(String s) {
         String text = updatePlayerList(teamlist.teamStringToTeam(s));
         return text;
 
     }
-
     // EFFECTS: handles create player options
-    private void playerOptions(Player p) {
+    private void playerOptionsEnter(Player p) {
         addToTeamButton.setVisible(true);
         undraftedButton.setVisible(true);
         while (enterTextField.getText().equals("")) {
@@ -347,42 +372,6 @@ public class TeamMakerGUI {
                 teamlist.teamStringToTeam(teamName).addPlayer(p);
                 setEditableOff();
                 confirmationText.setText(p.getName() + " was added to " + teamName);
-            }
-        });
-    }
-
-
-    // EFFECTS: sets up save state button
-    private void setUpSaveButton() {
-        save.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                try {
-                    jsonWriter.open();
-                    jsonWriter.tlWrite(teamlist);
-                    jsonWriter.close();
-                    confirmationText.setText("Saved current state");
-                } catch (FileNotFoundException n) {
-                    confirmationText.setText("Unable to save file");
-                }
-
-            }
-        });
-    }
-
-    // EFFECTS: sets up load state button
-    private void setUpLoadButton() {
-        load.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                try {
-                    teamlist = jsonReader.read();
-                    showTeamsButton.doClick();
-                    confirmationText.setText("Loaded saved state");
-                } catch (IOException n) {
-                    confirmationText.setText("Unable to load file");
-                }
-
             }
         });
     }
