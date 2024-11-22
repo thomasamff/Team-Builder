@@ -153,15 +153,7 @@ public class TeamMakerGUI {
 
     // EFFECTS: adds typing box on the main screen
     private void addText() {
-        enterTextField.setBounds(350, 550, 400, 60);
-        enterTextField.setFont(new Font("Arial", Font.BOLD, 18));
-        mainPanel.add(enterTextField);
-        enterTextField.setEditable(false);
-
-        enterText.setBounds(350, 500, 200, 60);
-        enterText.setFont(new Font("Arial", Font.BOLD, 18));
-        mainPanel.add(enterText);
-
+        setUpTextField();
         teamEnterText.setBounds(350, 500, 500, 60);
         teamEnterText.setFont(new Font("Arial", Font.BOLD, 18));
         mainPanel.add(teamEnterText);
@@ -190,7 +182,14 @@ public class TeamMakerGUI {
 
     // EFFECTS: sets up text field 
     private void setUpTextField() {
-        
+        enterTextField.setBounds(350, 550, 400, 60);
+        enterTextField.setFont(new Font("Arial", Font.BOLD, 18));
+        mainPanel.add(enterTextField);
+        enterTextField.setEditable(false);
+
+        enterText.setBounds(350, 500, 200, 60);
+        enterText.setFont(new Font("Arial", Font.BOLD, 18));
+        mainPanel.add(enterText);
     }
 
     // EFFECTS: sets up scroll panel for list of player/teams
