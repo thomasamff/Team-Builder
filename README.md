@@ -20,9 +20,9 @@ It does not even need to be in a sport environment, as long as it has the user i
 
 
 ## User Stories
-- As a user, I want to create a team and name it
-- As a user, I want to create a person, name them, and add them to a team
-- As a user, I want to see the teams that I have created
-- As a user, I want to see the players I have added to a team
-- As a user, I want to have a save option for a file with all Teams and Players made
-- As a user, when I reopen my application, I want the option to have a new start or load my previously saved state
+- As a user, I want to create a team and name it using a sequence of buttons
+- As a user, I want to create a person, name them, and add them to a team using a sequence of buttons
+- As a user, I want to see the teams that I have created using a sequence of buttons
+- As a user, I want to see the players I have added to a team using a sequence of buttons
+- As a user, I want to have a save button to make a file with all Teams and Players made
+- As a user, I want to have a load button to load a previously saved state
