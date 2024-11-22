@@ -28,9 +28,9 @@ It does not even need to be in a sport environment, as long as it has the user i
 - As a user, I want to have a load button to load a previously saved state
 
 ## Instructions for User End
-- Navigate to the Team Maker by clicking the start button on the home screen
+- Navigate to the Team Maker by clicking the start button on the home screen which is being pointed by the uploaded Image
 - You can create a Team by clicking Team Options -> Create Team -> Enter team name in Typing bar -> Enter
-- You can create a Player by clicking Create a Player -> Enter team name in Typing bar -> Enter -> Enter team name to draft to + Draft to team button or Undrafted
+- You can create a Player and add them to a Team by clicking Create a Player -> Enter team name in Typing bar -> Enter -> Enter team name to draft to + Draft to team button or Undrafted
 - You can view Active teams by clicking Show Teams button
 - You can view Players on a Team by clicking Team Options -> View Team Roster -> Enter team name in Typing bar -> Enter
 - You can save your state by clicking Save State
