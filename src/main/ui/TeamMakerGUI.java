@@ -226,6 +226,8 @@ public class TeamMakerGUI {
                 listArea.setText(updateTeamList());
             }
         });
+
+        setUpStateButton();
     }
 
     // EFFECTS: sets up team options button
@@ -329,6 +331,12 @@ public class TeamMakerGUI {
             }
         });
     }
+
+    // EFFECTS: sets up save and load state buttons
+    private void setUpStateButton() {
+        
+    }
+
 
     // EFFECTS: updates scroll list with team names
     private String updateTeamList() {
