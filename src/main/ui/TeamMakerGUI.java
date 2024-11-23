@@ -22,6 +22,8 @@ import model.Team;
 
 import javax.swing.*;
 
+
+// Team Maker Application GUI
 public class TeamMakerGUI {
 
     private final CardLayout cardLayout = new CardLayout();
