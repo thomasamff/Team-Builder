@@ -11,7 +11,7 @@ public class TestJsonWriter extends TestJson{
     @Test
     void testWriterInvalidFile() {
         try {
-            TeamList tlist = new TeamList();
+            new TeamList();
             JsonWriter w = new JsonWriter("./data/\0invalid:fileName.json");
             w.open();
             fail("IOException expected");

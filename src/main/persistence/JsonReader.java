@@ -13,6 +13,9 @@ import model.Player;
 import model.Team;
 import model.TeamList;
 
+
+// MODELED FROM JSON SEREALIZATION DEMO: https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
+
 // Reads the JSON representative of TeamList stored in file
 public class JsonReader {
     private String source;

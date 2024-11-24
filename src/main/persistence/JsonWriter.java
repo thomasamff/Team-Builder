@@ -5,6 +5,9 @@ import org.json.JSONObject;
 
 import model.TeamList;
 
+
+// MODELED FROM JSON SEREALIZATION DEMO: https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
+
 // Writes the JSON representative of TeamList to a file
 public class JsonWriter {
     private String location;
