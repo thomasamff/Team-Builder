@@ -8,7 +8,7 @@ import java.util.Date;
 // Represents a Team Maker event
 
 public class Event {
-
+    private static final int HASH_CONSTANT = 13;
     private Date logDate;
     private String desc;
 
@@ -31,5 +31,30 @@ public class Event {
     }
 
 
+    @Override
+    public boolean equals(Object obj) {
+        if (obj == null) {
+            return false;
+        }
+        
+        if (obj.getClass() != this.getClass()) {
+            return false;
+        }
 
+        Event otherEvent = (Event) obj;
+
+        return(this.logDate.equals(otherEvent.logDate) &&
+                this.desc.equals(otherEvent.desc));
+    }
+
+    @Override
+    public int hashCode() {
+        return (HASH_CONSTANT * logDate.hashCode() + desc.hashCode());
+    }
+
+
+    @Override
+    public String toString() {
+        return logDate.toString() + "\n" + desc;
+    }
 }
