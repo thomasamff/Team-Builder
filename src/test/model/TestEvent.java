@@ -29,7 +29,10 @@ public class TestEvent {
         assertEquals(d, e.getDate());
     }
 
-    
+    @Test
+    void testToString() {
+        assertEquals(d.toString() + "\n" + "Added Team to Team Maker", e.toString());
+    }
 
     
 
