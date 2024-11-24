@@ -9,22 +9,27 @@ import java.util.Date;
 
 public class Event {
 
+    private Date logDate;
+    private String desc;
+
+
     // Creates event with given description desc, and current date/time stamp
     public Event(String desc) {
-        
+        this.desc = desc;
+        logDate = Calendar.getInstance().getTime();
     }
 
 
     // EFFECTS: returns the date/time of event
     public Date getDate() {
-        return null;
+        return logDate;
     }
 
     // EFFECTS: returns description of event
     public String getDescription() {
-        return null;
+        return desc;
     }
 
-    
+
 
 }
