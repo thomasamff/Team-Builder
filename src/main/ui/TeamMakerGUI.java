@@ -378,6 +378,7 @@ public class TeamMakerGUI {
     // EFFECTS: handles create player options
     private void playerOptionsEnter(Player p) {
         setUpPlayerOptionsText();
+        enterButton.setVisible(false);
         while (enterTextField.getText().equals("")) {
             enterTextField.setText("");
         }
@@ -432,6 +433,7 @@ public class TeamMakerGUI {
 
     // EFFECTS: turns all editable buttons/text invisible
     private void setEditableOff() {
+        enterButton.setVisible(true);
         enterText.setVisible(true);
         addTeamButton.setVisible(false);
         seePlayersButton.setVisible(false);
