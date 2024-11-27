@@ -29,6 +29,7 @@ public class Team implements Writable {
     //EFFECTS: adds player to team 
     public void addPlayer(Player p) {
         team.add(p);
+        EventLog.getInstance().logEvent(new Event(p.getName() + " was added to " + name));
     }
 
     //REQUIRES: player must already exist
@@ -36,6 +37,8 @@ public class Team implements Writable {
     public void addToUndrafted(Player p, TeamList ms) {
         Team t = ms.getUndrafted();
         t.addPlayer(p);
+
+        EventLog.getInstance().logEvent(new Event(p.getName() + " was added to Undrafted"));
     }
 
     //REQUIRES: player is on the team

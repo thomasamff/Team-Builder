@@ -25,6 +25,7 @@ public class TeamList implements Writable {
     // EFFECTS: adds team to masterlist of teams
     public void addToList(Team newTeam) {
         masterlist.add(newTeam);
+        EventLog.getInstance().logEvent(new Event(newTeam.getTeamName() + " was added to TeamList"));
     }
 
 

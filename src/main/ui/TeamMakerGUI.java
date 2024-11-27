@@ -6,6 +6,8 @@ import java.awt.Font;
 import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.util.List;
 
 import java.io.File;
@@ -21,6 +23,8 @@ import model.Player;
 import model.Team;
 
 import javax.swing.*;
+import model.EventLog;
+
 
 
 // Team Maker Application GUI
@@ -84,6 +88,18 @@ public class TeamMakerGUI {
         frame.setResizable(false);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setVisible(true);
+        frame.addWindowListener(new WindowAdapter() {
+            public void windowClosing(WindowEvent we) {
+                printEventLog();
+            }
+        });
+    }
+
+    // EFFECTS: prints event log to console
+    private void printEventLog() {
+        for (model.Event e : EventLog.getInstance()) {
+            System.out.println(e.getDescription());
+        }
     }
 
     // EFFECTS: sets home screen
