@@ -35,3 +35,7 @@ It does not even need to be in a sport environment, as long as it has the user i
 - You can view Players on a Team by clicking Team Options -> View Team Roster -> Enter team name in Typing bar -> Enter
 - You can save your state by clicking Save State
 - You can load a previously saved state by clicking Load State
+
+
+## Reflection
+If I were to have more time to work on this project, I would start by taking out any unnecessary coupling among the Player and Team classes. Because we learned about coupling later in the course, much of the code that I had created in Phase 2 had many methods that performed the same thing in each respective class. Another thing that I would do is clean up the code within the various methods created in the models package. At the beginning of this project, I had very little experience coding, resulting in very messy syntax and difficult to understand code. Going forward with the knowledge I have now, I can clean up some of the code by making it more concise or use helper methods to achieve the same concept, rather than get it done all in one method.
