@@ -1,0 +1,16 @@
+{
+    "TeamList": [
+        {
+            "players": [],
+            "teamname": "Undrafted"
+        },
+        {
+            "players": [
+                {
+                    "name": "jim"
+                }
+            ],
+            "teamname": "jabronies"
+        }
+    ]
+}

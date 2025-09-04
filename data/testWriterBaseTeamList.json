@@ -1,1 +1,8 @@
-{"TeamList":[{"players":[],"teamname":"Undrafted"}]}
+{
+    "TeamList": [
+        {
+            "players": [],
+            "teamname": "Undrafted"
+        }
+    ]
+}
